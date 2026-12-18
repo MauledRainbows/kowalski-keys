@@ -1,0 +1,100 @@
+# KOWALSKI: unsigned IPA for SideStore sideloading (free Apple ID: app + keyboard only).
+name: Build IPA
+
+on:
+  push:
+    branches: [kowalski]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Unsigned IPA
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same toolchain as ci.yml (see its comment there).
+      - name: Select Xcode 26.4.1
+        run: sudo xcode-select -s /Applications/Xcode_26.4.1.app
+
+      - name: Install xcbeautify (if missing)
+        run: |
+          if ! command -v xcbeautify >/dev/null 2>&1; then
+            brew install xcbeautify
+          fi
+
+      # Same SwiftPM cache step as ci.yml.
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Developer/Xcode/DerivedData/**/SourcePackages
+            ~/Library/Caches/org.swift.swiftpm
+          key: spm-fa015-${{ runner.os }}-${{ hashFiles('Dictus.xcodeproj/project.pbxproj', 'DictusCore/Package.swift') }}
+          restore-keys: |
+            spm-fa015-${{ runner.os }}-
+
+      - name: Resolve SwiftPM dependencies
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project Dictus.xcodeproj \
+            -scheme DictusApp
+
+      - name: Archive (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project Dictus.xcodeproj \
+            -scheme DictusApp \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/Kowalski.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            | xcbeautify --renderer github-actions
+
+      - name: Package IPA
+        run: |
+          set -e
+          mkdir -p Payload
+          cp -R build/Kowalski.xcarchive/Products/Applications/*.app Payload/
+          # A free Apple ID allows only 10 app IDs a week: keep app + keyboard,
+          # drop the widgets and share extensions.
+          rm -rf Payload/*.app/PlugIns/DictusWidgets.appex
+          rm -rf Payload/*.app/PlugIns/DictusShare.appex
+          echo "Remaining PlugIns:"
+          ls Payload/*.app/PlugIns
+          zip -qry KowalskiKeys.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KowalskiKeys.ipa
+          path: KowalskiKeys.ipa
+          retention-days: 7
+
+      - name: Publish to rolling release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          prerelease: true
+          make_latest: true
+          files: KowalskiKeys.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-diagnostics
+          path: |
+            ~/Library/Logs/DiagnosticReports
+            build/Kowalski.xcarchive
+          retention-days: 7
+          if-no-files-found: ignore
