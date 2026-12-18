@@ -16,9 +16,10 @@ Repo: `/projects/kowalski-keys`, branch `kowalski`. The original remote is `upst
 4. `Dictus.xcodeproj/project.pbxproj` is fragile. Change it ONLY with exact string
    replacements (`sed -i 's/old/new/g'`), count the matches before and after with `grep -c`,
    and never reorder or rewrite it by hand.
-5. Keep upstream code style. Add a short `// KOWALSKI:` comment above every change you
-   make to Swift code so the changes can be found later.
+5. Keep upstream code style. Add a short `// KOWALSKI:` comment above new or changed Swift
+   *logic*. Mechanical renames (IDs, strings) need NO comments: just sed them.
 6. When a task is done, say what you changed and paste the `grep` evidence.
+7. Be decisive. Do not deliberate at length; if something is ambiguous, pick the simple option and note it in your report.
 
 ## Phase 1: sideload-ready build (do these in order)
 
