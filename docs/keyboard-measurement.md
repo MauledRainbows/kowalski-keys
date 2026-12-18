@@ -149,7 +149,7 @@ comparable numbers, a different day less so. Type Apple and Dictus back to back.
 
 **Per-keystroke time: not measurable on a device today.** The keyboard defines
 `touchDown` / `touchUp` signpost intervals (`KeyTapSignposter`, subsystem
-`com.pivi.dictus.keyboard`, category `KeyPress`), but nothing calls them. Measured on
+`com.kowalski.keys.keyboard`, category `KeyPress`), but nothing calls them. Measured on
 the simulator: a 25 s `xctrace record --template Logging --all-processes` covering 33
 taps on the Dictus keyboard holds no `KeyPress` signpost. Wiring them into
 `GiellaKeyboardView` and the bridge is a keyboard change and belongs to #591. Until

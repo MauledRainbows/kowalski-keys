@@ -81,7 +81,7 @@ Each task was committed atomically:
 None -- plan executed exactly as written. User provided profiling data, report was generated from measurements.
 
 ## Issues Encountered
-- **KeyTapSignposter not visible in Instruments:** Custom signposts from `com.pivi.dictus.keyboard` subsystem were not captured. System signposts (`keyboardPerf.UI`) were visible. Root cause unclear -- may be a wiring issue (signposter code not reached in UIKit touch chain) or Instruments filter configuration. Documented in report for future investigation.
+- **KeyTapSignposter not visible in Instruments:** Custom signposts from `com.kowalski.keys.keyboard` subsystem were not captured. System signposts (`keyboardPerf.UI`) were visible. Root cause unclear -- may be a wiring issue (signposter code not reached in UIKit touch chain) or Instruments filter configuration. Documented in report for future investigation.
 - **Debug Navigator limitation:** DictusKeyboard extension process not listed in Debug Navigator, so no baseline comparison possible for the extension itself. Only DictusApp was visible at 62.5 MB.
 
 ## User Setup Required

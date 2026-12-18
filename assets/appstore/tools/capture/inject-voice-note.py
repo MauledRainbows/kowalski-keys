@@ -31,10 +31,10 @@ def iso(d):
 
 
 def group_root(udid):
-    out = subprocess.run(["xcrun", "simctl", "get_app_container", udid, "com.pivi.dictus", "groups"],
+    out = subprocess.run(["xcrun", "simctl", "get_app_container", udid, "com.kowalski.keys", "groups"],
                          capture_output=True, text=True, check=True).stdout
     for line in out.splitlines():
-        if line.startswith("group.solutions.pivi.dictus"):
+        if line.startswith("group.com.kowalski.keys"):
             return os.path.join(line.split("\t", 1)[1], "VoiceNotes", "KeyboardDelivery")
     raise SystemExit("App Group not found: install and launch Dictus first")
 
@@ -62,7 +62,7 @@ def main():
     with open(os.path.join(folder, f"{DEMO_ID}.json"), "w") as f:
         json.dump(delivery, f)
     subprocess.run(["xcrun", "simctl", "spawn", udid, "notifyutil", "-p",
-                    "com.pivi.dictus.voiceNoteResultReady"], check=True)
+                    "com.kowalski.keys.voiceNoteResultReady"], check=True)
 
 
 if __name__ == "__main__":

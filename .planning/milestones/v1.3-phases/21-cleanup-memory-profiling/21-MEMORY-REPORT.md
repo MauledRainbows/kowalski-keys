@@ -43,7 +43,7 @@ These are known UIKit/Foundation system-level leaks that appear in any keyboard 
 | touchDown (highlight + haptic) | **No** | - | <= 16.67ms |
 | touchUp (insertText) | **No** | - | <= 33ms |
 
-**Custom signposts** from `com.pivi.dictus.keyboard` subsystem (KeyTapSignposter) were **not visible** in the os_signpost instrument.
+**Custom signposts** from `com.kowalski.keys.keyboard` subsystem (KeyTapSignposter) were **not visible** in the os_signpost instrument.
 
 **System signposts** were visible:
 - `keyboardPerf.UI / keyboard.complete`: 4 intervals, avg 28.93s (session duration)
@@ -73,7 +73,7 @@ The emoji picker consumes 139 MiB, nearly 3x the 50 MiB keyboard extension limit
 
 KeyTapSignposter intervals not visible in Instruments. Needs investigation:
 1. Verify KeyTapSignposter is actually called in the touch handling chain
-2. Check if subsystem filter in Instruments was correctly set to `com.pivi.dictus.keyboard`
+2. Check if subsystem filter in Instruments was correctly set to `com.kowalski.keys.keyboard`
 3. Add a test signpost emission to confirm the mechanism works
 
 ## Summary

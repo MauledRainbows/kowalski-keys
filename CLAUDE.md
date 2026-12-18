@@ -12,7 +12,7 @@ Voir PRD.md pour les specs complètes et DEVELOPMENT.md pour le guide de dévelo
 - Swift 5.9+ / SwiftUI
 - WhisperKit (argmaxinc) via SPM
 - FluidAudio (Parakeet STT) via SPM — DictusApp only
-- App Group: group.solutions.pivi.dictus
+- App Group: group.com.kowalski.keys
 - Minimum iOS: 17.0
 - Design: iOS 26 Liquid Glass
 

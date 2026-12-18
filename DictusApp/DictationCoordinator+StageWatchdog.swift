@@ -135,7 +135,7 @@ extension DictationCoordinator {
     /// `-DictusDebugInjectDictationFailure engineError` (or `stuckTranscription`) on the
     /// launch line plays out the end of a keyboard dictation that failed, for a
     /// simulator run of #933 that records nothing and downloads no model:
-    /// `xcrun simctl launch <udid> com.pivi.dictus -DictusDebugInjectDictationFailure engineError`.
+    /// `xcrun simctl launch <udid> com.kowalski.keys -DictusDebugInjectDictationFailure engineError`.
     ///
     /// - `engineError`: the transcription threw, as Whisper Turbo does on the iPad Pro M4
     ///   (#931), through the same `handleError` the catch in `stopDictation` calls.

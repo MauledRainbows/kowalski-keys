@@ -66,7 +66,7 @@ Dictus utilise **2 targets** dans le même projet Xcode :
 ```
 File → New → Project → App
   Name: Dictus
-  Bundle ID: com.pivi.dictus
+  Bundle ID: com.kowalski.keys
   Interface: SwiftUI
   Language: Swift
 ```
@@ -75,7 +75,7 @@ Puis ajouter la keyboard extension :
 ```
 File → New → Target → Custom Keyboard Extension
   Name: DictusKeyboard
-  Bundle ID: com.pivi.dictus.keyboard
+  Bundle ID: com.kowalski.keys.keyboard
 ```
 
 ### App Group — partage de données entre les deux targets
@@ -85,19 +85,19 @@ L'App Group est le mécanisme iOS qui permet à l'app principale et à la keyboa
 ```
 # Dans Xcode, pour CHAQUE target (DictusApp + DictusKeyboard) :
 Signing & Capabilities → + Capability → App Groups
-→ Ajouter : group.solutions.pivi.dictus
+→ Ajouter : group.com.kowalski.keys
 ```
 
 Utilisation dans le code :
 
 ```swift
 // Lire/écrire des préférences partagées
-let defaults = UserDefaults(suiteName: "group.solutions.pivi.dictus")
+let defaults = UserDefaults(suiteName: "group.com.kowalski.keys")
 defaults?.set("small", forKey: "activeModel")
 
 // Chemin vers les modèles partagés
 let containerURL = FileManager.default
-    .containerURL(forSecurityApplicationGroupIdentifier: "group.solutions.pivi.dictus")!
+    .containerURL(forSecurityApplicationGroupIdentifier: "group.com.kowalski.keys")!
 let modelsPath = containerURL.appendingPathComponent("models")
 ```
 
@@ -351,7 +351,7 @@ Dictus — iOS keyboard extension pour dictation vocale offline (WhisperKit)
 ## Stack
 - Swift 5.9+ / SwiftUI
 - WhisperKit (argmaxinc) via SPM
-- App Group: group.solutions.pivi.dictus
+- App Group: group.com.kowalski.keys
 - Minimum iOS: 16.0
 
 ## Conventions
@@ -383,7 +383,7 @@ TestFlight est la plateforme d'Apple pour distribuer des bêtas. Nécessite un *
 2. `Mes apps → +` → Créer une nouvelle app
    - Plateforme : iOS
    - Nom : Dictus
-   - Bundle ID : com.pivi.dictus
+   - Bundle ID : com.kowalski.keys
    - SKU : dictus-ios (identifiant interne)
 
 ### Créer un build pour TestFlight
@@ -586,7 +586,7 @@ Les rejets les plus fréquents pour ce type d'app :
 ### Sprint 1 — Setup projet
 
 - [ ] Créer le projet Xcode avec les 2 targets (DictusApp + DictusKeyboard)
-- [ ] Configurer l'App Group `group.solutions.pivi.dictus`
+- [ ] Configurer l'App Group `group.com.kowalski.keys`
 - [ ] Ajouter WhisperKit via SPM
 - [ ] Vérifier que le build compile sans erreur (`Cmd+B`)
 - [ ] Créer le repo GitHub et pusher le projet initial

@@ -8,10 +8,10 @@ final class DictusKeyboardPresenceTests: XCTestCase {
     func testDictusInTheListIsListedUnderItsIdentifier() {
         let presence = DictusKeyboardPresence(inputModeIdentifiers: [
             "fr_FR@sw=AZERTY-French;hw=Automatic",
-            "com.pivi.dictus.keyboard",
+            "com.kowalski.keys.keyboard",
             "emoji@sw=Emoji"
         ])
-        XCTAssertEqual(presence, .listed(identifier: "com.pivi.dictus.keyboard"))
+        XCTAssertEqual(presence, .listed(identifier: "com.kowalski.keys.keyboard"))
         XCTAssertTrue(presence.isListed)
     }
 

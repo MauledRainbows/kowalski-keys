@@ -403,8 +403,8 @@ struct DictusApp: App {
     #if DEBUG
     /// `-<argument> YES` (or `NO`) on the launch line turns one of the keyboard's
     /// Experiments on or off, for a scripted test of a Debug build:
-    /// `xcrun devicectl device process launch --device <id> com.pivi.dictus -DictusDebugSpatialAutocorrect YES`
-    /// (`xcrun simctl launch <udid> com.pivi.dictus -DictusDebugSpatialAutocorrect YES` on a simulator).
+    /// `xcrun devicectl device process launch --device <id> com.kowalski.keys -DictusDebugSpatialAutocorrect YES`
+    /// (`xcrun simctl launch <udid> com.kowalski.keys -DictusDebugSpatialAutocorrect YES` on a simulator).
     ///
     /// - `DictusDebugSpatialAutocorrect`: the spatial decoder (#1011);
     /// - `DictusDebugBilingualAutocorrect`: the bilingual check (#1015);

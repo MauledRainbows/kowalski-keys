@@ -17,7 +17,7 @@ Plan 1.2 implements the full cross-process dictation round-trip between DictusKe
 - `DictusKeyboard/Views/MicButtonDisabled.swift` — Disabled mic button for when Full Access is off. Tapping shows a popover with Full Access instructions and a Settings deep link (`app-settings:`).
 
 ### Files Modified
-- `DictusApp/Info.plist` — Added `CFBundleURLTypes` entry registering `dictus://` URL scheme with identifier `com.pivi.dictus`.
+- `DictusApp/Info.plist` — Added `CFBundleURLTypes` entry registering `dictus://` URL scheme with identifier `com.kowalski.keys`.
 - `DictusApp/DictusApp.swift` — Added `@StateObject coordinator`, `.onOpenURL` handler routing `dictus://dictate` to `DictationCoordinator.startDictation()`, environment injection.
 - `DictusApp/ContentView.swift` — Added `@EnvironmentObject coordinator`, shows `DictationStatusView` when status != `.idle`, displays last transcription result below status.
 - `DictusKeyboard/KeyboardViewController.swift` — Added `viewDidDisappear` and `textDidChange` lifecycle overrides; removed inline `#available` guard noise; `KeyboardState` lifecycle is tied to `KeyboardRootView`'s `@StateObject`.

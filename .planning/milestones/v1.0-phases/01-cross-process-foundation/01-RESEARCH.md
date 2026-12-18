@@ -65,7 +65,7 @@ textDocumentProxy.insertText("\n")
 
 ### Setup
 
-Both targets (DictusApp and DictusKeyboard) must have the App Group capability added in Xcode under Signing & Capabilities. The group identifier must be identical in both — `group.com.pivi.dictus`. Each target needs its own `.entitlements` file with the `com.apple.security.application-groups` key.
+Both targets (DictusApp and DictusKeyboard) must have the App Group capability added in Xcode under Signing & Capabilities. The group identifier must be identical in both — `group.com.kowalski.keys`. Each target needs its own `.entitlements` file with the `com.apple.security.application-groups` key.
 
 In Xcode 15+, managed capabilities can be enabled directly in the Signing & Capabilities tab, which updates provisioning profiles automatically.
 
@@ -73,7 +73,7 @@ In Xcode 15+, managed capabilities can be enabled directly in the Signing & Capa
 
 ```swift
 // Create a shared UserDefaults — use this everywhere in DictusCore
-let sharedDefaults = UserDefaults(suiteName: "group.com.pivi.dictus")
+let sharedDefaults = UserDefaults(suiteName: "group.com.kowalski.keys")
 
 // Write (e.g., from DictusApp after transcription)
 sharedDefaults?.set("Bonjour le monde", forKey: "lastTranscription")
@@ -90,7 +90,7 @@ let result = sharedDefaults?.string(forKey: "lastTranscription")
 ```swift
 // DictusCore/Sources/DictusCore/AppGroup.swift
 public enum AppGroup {
-    public static let identifier = "group.com.pivi.dictus"
+    public static let identifier = "group.com.kowalski.keys"
     public static var defaults: UserDefaults {
         UserDefaults(suiteName: identifier)! // Force-unwrap justified: misconfiguration is fatal
     }
@@ -103,7 +103,7 @@ Beyond UserDefaults, both processes can access a shared directory:
 
 ```swift
 let containerURL = FileManager.default.containerURL(
-    forSecurityApplicationGroupIdentifier: "group.com.pivi.dictus"
+    forSecurityApplicationGroupIdentifier: "group.com.kowalski.keys"
 )
 ```
 
@@ -117,7 +117,7 @@ UserDefaults alone does not wake a suspended process. To signal the keyboard tha
 // Post a signal (from DictusApp when transcription is ready)
 CFNotificationCenterPostNotification(
     CFNotificationCenterGetDarwinNotifyCenter(),
-    "com.pivi.dictus.transcriptionReady" as CFNotificationName,
+    "com.kowalski.keys.transcriptionReady" as CFNotificationName,
     nil, nil, true
 )
 
@@ -128,7 +128,7 @@ CFNotificationCenterAddObserver(
     { _, _, name, _, _ in
         // New transcription available — read from UserDefaults
     },
-    "com.pivi.dictus.transcriptionReady" as CFString,
+    "com.kowalski.keys.transcriptionReady" as CFString,
     nil,
     .deliverImmediately
 )
@@ -177,7 +177,7 @@ In `DictusApp/Info.plist`:
 <array>
     <dict>
         <key>CFBundleURLName</key>
-        <string>com.pivi.dictus</string>
+        <string>com.kowalski.keys</string>
         <key>CFBundleURLSchemes</key>
         <array>
             <string>dictus</string>
@@ -741,7 +741,7 @@ Both targets running simultaneously means interleaved console output. `os.log` w
 ```swift
 import os.log
 
-let logger = Logger(subsystem: "com.pivi.dictus", category: "keyboard")
+let logger = Logger(subsystem: "com.kowalski.keys", category: "keyboard")
 logger.debug("AppGroup canWrite: \(result.canWrite)")
 ```
 

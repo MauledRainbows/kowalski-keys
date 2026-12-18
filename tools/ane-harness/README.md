@@ -62,7 +62,7 @@ The app is ~1.8 GB, so the install takes a couple of minutes over Wi-Fi.
 Then, with the phone **unlocked**:
 
 ```bash
-xcrun devicectl device process launch --device <device-id> --terminate-existing com.pivi.dictus.anebench
+xcrun devicectl device process launch --device <device-id> --terminate-existing com.kowalski.keys.anebench
 ```
 
 It loads the model in the foreground, then shows "Loaded. Press Home now." and
@@ -73,7 +73,7 @@ Follow it and collect it without touching the phone:
 
 ```bash
 xcrun devicectl device copy from --device <device-id> --domain-type appDataContainer \
-  --domain-identifier com.pivi.dictus.anebench --source Documents --destination ./out
+  --domain-identifier com.kowalski.keys.anebench --source Documents --destination ./out
 ```
 
 `Documents/phase.txt` is one word — `loading`, `waiting-for-background`,
@@ -102,7 +102,7 @@ threw away a whole measurement pass after finding it had run with thinking
 silently on. `AneBenchRunner.tokens(for:tokenizer:)` appends that block.
 
 **No App Group.** #268 asked for the results to come out through the persistent
-log, and this bundle id cannot be signed with `group.solutions.pivi.dictus` on
+log, and this bundle id cannot be signed with `group.com.kowalski.keys` on
 this machine — see the comment in `project.yml`. The write is attempted and its
 outcome reported; what actually carries the numbers is the app's own Documents
 directory.

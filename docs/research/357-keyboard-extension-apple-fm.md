@@ -225,7 +225,7 @@ The method detects the annotation when it is present. Its absence from Foundatio
 ```console
 $ xcodebuild -project Dictus.xcodeproj -target DictusKeyboard -configuration Debug -showBuildSettings
     APPLICATION_EXTENSION_API_ONLY = YES
-    PRODUCT_BUNDLE_IDENTIFIER = com.pivi.dictus.keyboard
+    PRODUCT_BUNDLE_IDENTIFIER = com.kowalski.keys.keyboard
 ```
 
 That setting makes extension-unsafe API a hard compile error. With `AppleFMExtensionProbe.swift` — which constructs `AppleFoundationModelsPolishEngine`, reads `SystemLanguageModel.default.availability`, and awaits `session.respond(to:)` through the engine — in that target:

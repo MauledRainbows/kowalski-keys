@@ -6,7 +6,7 @@ Mac, through launchd:
 
 | Slot | When | LaunchAgent template |
 | --- | --- | --- |
-| `matin` (default, the only slot) | 06:00, and 06:30 as a second attempt | `scripts/launchd/solutions.pivi.dictus.morning-testflight.plist` (`--slot matin`) |
+| `matin` (default, the only slot) | 06:00, and 06:30 as a second attempt | `scripts/launchd/com.kowalski.keys.morning-testflight.plist` (`--slot matin`) |
 
 **Pierre's rule, 2026-11-27: one internal TestFlight build per day, at 06:00, with a retry
 at 06:30.** The earlier `soir` (22:00) and `midi` (12:00, 12:30) slots are gone, with their
@@ -131,29 +131,29 @@ run.
 Wait until the script is on `develop`. An agent runs the copy in the checkout it points
 to, so that checkout must be on `develop` and pulled.
 
-The morning agent replaces the evening one (`solutions.pivi.dictus.nightly-testflight`),
-and the midday one (`solutions.pivi.dictus.midday-testflight`) if it is still installed.
+The morning agent replaces the evening one (`com.kowalski.keys.nightly-testflight`),
+and the midday one (`com.kowalski.keys.midday-testflight`) if it is still installed.
 Take them out first; `bootout` of an agent that is not loaded prints an error and changes
 nothing:
 
 ```sh
-launchctl bootout gui/$(id -u)/solutions.pivi.dictus.nightly-testflight
-rm -f ~/Library/LaunchAgents/solutions.pivi.dictus.nightly-testflight.plist
-launchctl bootout gui/$(id -u)/solutions.pivi.dictus.midday-testflight
-rm -f ~/Library/LaunchAgents/solutions.pivi.dictus.midday-testflight.plist
+launchctl bootout gui/$(id -u)/com.kowalski.keys.nightly-testflight
+rm -f ~/Library/LaunchAgents/com.kowalski.keys.nightly-testflight.plist
+launchctl bootout gui/$(id -u)/com.kowalski.keys.midday-testflight
+rm -f ~/Library/LaunchAgents/com.kowalski.keys.midday-testflight.plist
 ```
 
 Then the morning one:
 
 ```sh
 REPO=$HOME/dev/dictus
-PLIST=solutions.pivi.dictus.morning-testflight.plist
+PLIST=com.kowalski.keys.morning-testflight.plist
 mkdir -p ~/Library/Logs/dictus-nightly
 sed -e "s#__REPO__#$REPO#g" -e "s#__HOME__#$HOME#g" \
   "$REPO/scripts/launchd/$PLIST" > ~/Library/LaunchAgents/$PLIST
 plutil -lint ~/Library/LaunchAgents/$PLIST
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/$PLIST
-launchctl print gui/$(id -u)/solutions.pivi.dictus.morning-testflight | sed -n '/calendar/,/}/p'
+launchctl print gui/$(id -u)/com.kowalski.keys.morning-testflight | sed -n '/calendar/,/}/p'
 ```
 
 The last line should show two entries, 06:00 and 06:30. macOS shows a "Background Items
@@ -162,7 +162,7 @@ Added" notification the first time. That is expected.
 Run one now, instead of waiting:
 
 ```sh
-launchctl kickstart gui/$(id -u)/solutions.pivi.dictus.morning-testflight
+launchctl kickstart gui/$(id -u)/com.kowalski.keys.morning-testflight
 ```
 
 ### The no-build window: from 05:55 until the run ends
@@ -179,8 +179,8 @@ seconds and appends its own `end: status=skipped` line: wait for that one too.
 ## Uninstall
 
 ```sh
-launchctl bootout gui/$(id -u)/solutions.pivi.dictus.morning-testflight
-rm ~/Library/LaunchAgents/solutions.pivi.dictus.morning-testflight.plist
+launchctl bootout gui/$(id -u)/com.kowalski.keys.morning-testflight
+rm ~/Library/LaunchAgents/com.kowalski.keys.morning-testflight.plist
 ```
 
 ## What it needs

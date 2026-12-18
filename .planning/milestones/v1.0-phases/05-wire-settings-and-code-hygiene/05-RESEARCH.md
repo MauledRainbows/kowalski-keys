@@ -204,7 +204,7 @@ public enum HapticFeedback {
     /// Reads from App Group UserDefaults each time to respect runtime changes.
     private static func isEnabled() -> Bool {
         #if canImport(UIKit) && !os(macOS)
-        let defaults = UserDefaults(suiteName: "group.com.pivi.dictus")
+        let defaults = UserDefaults(suiteName: "group.com.kowalski.keys")
         return defaults?.object(forKey: SharedKeys.hapticsEnabled) as? Bool ?? true
         #else
         return false

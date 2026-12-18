@@ -41,7 +41,7 @@ human_verification:
 | 2 | Main app records audio and writes transcription result to App Group shared container | VERIFIED | `DictationCoordinator.swift` lines 35-73: simulates 1.5s recording + 1s transcription, writes `lastTranscription` and `dictationStatus` to `AppGroup.defaults`, calls `synchronize()`, posts consolidated Darwin notifications. Stub by design (real audio deferred to Phase 2). UAT test 12: pass. |
 | 3 | Keyboard extension reads result and displays it -- completing a round trip without crashing | VERIFIED | `KeyboardState.swift` lines 15-36: observes Darwin notifications, reads status and transcription from App Group UserDefaults with 100ms retry guard. `KeyboardRootView.swift` lines 30-33: renders `TranscriptionStub` with "Inserer" button when transcription is available. Plan 1.4 fixes: consolidated notification (eliminates race), `refreshFromDefaults` reads `lastTranscription` on `.ready` status, spinner hidden on terminal states. UAT test 13: initially failed, fixed in Plan 1.4 commit `abfc978`. |
 | 4 | Basic AZERTY typing (characters, space, delete, return) works in any app without Full Access enabled | VERIFIED | `KeyboardLayout.swift`: full 3-layer AZERTY layout (letters, numbers, symbols). `KeyboardView.swift` lines 36-64: routes character to `insertText()`, delete to `deleteBackward()`, space to `insertText(" ")`, return to `insertText("\n")`. `playInputClick()` gated on `hasFullAccess` -- typing path unconditional. `FullAccessBanner.swift`: non-dismissible banner when Full Access off, mic disabled but typing works. UAT tests 3-8: all pass. |
-| 5 | AppGroupDiagnostic logs confirm both targets can read and write to `group.com.pivi.dictus` | VERIFIED | `AppGroupDiagnostic.swift`: writes test value to shared UserDefaults, reads back, checks container URL, logs via `os_log`. `DictusApp.swift` line 10: calls `AppGroupDiagnostic.run()` in `init()`. `KeyboardViewController.swift` lines 13-19: calls in `#if DEBUG viewDidLoad()`. Both `.entitlements` files contain `group.com.pivi.dictus`. Runtime log confirmation requires device. |
+| 5 | AppGroupDiagnostic logs confirm both targets can read and write to `group.com.kowalski.keys` | VERIFIED | `AppGroupDiagnostic.swift`: writes test value to shared UserDefaults, reads back, checks container URL, logs via `os_log`. `DictusApp.swift` line 10: calls `AppGroupDiagnostic.run()` in `init()`. `KeyboardViewController.swift` lines 13-19: calls in `#if DEBUG viewDidLoad()`. Both `.entitlements` files contain `group.com.kowalski.keys`. Runtime log confirmation requires device. |
 
 **Score:** 5/5 truths verified (code-level). Device confirmation pending for truths 1, 3, 5.
 
@@ -49,7 +49,7 @@ human_verification:
 
 | Artifact | Expected | Status | Details |
 |----------|----------|--------|---------|
-| `DictusCore/Sources/DictusCore/AppGroup.swift` | App Group identifier and shared defaults accessor | VERIFIED | Single source of truth for `group.com.pivi.dictus`, fatalError guard on misconfiguration |
+| `DictusCore/Sources/DictusCore/AppGroup.swift` | App Group identifier and shared defaults accessor | VERIFIED | Single source of truth for `group.com.kowalski.keys`, fatalError guard on misconfiguration |
 | `DictusCore/Sources/DictusCore/DarwinNotifications.swift` | Cross-process notification helper | VERIFIED | Thread-safe C callback registry, post/addObserver/removeObserver implemented |
 | `DictusCore/Sources/DictusCore/DictationStatus.swift` | Codable status enum | VERIFIED | 6 states: idle/requested/recording/transcribing/ready/failed |
 | `DictusCore/Sources/DictusCore/SharedKeys.swift` | UserDefaults key constants | VERIFIED | `dictus.` prefix, 4 unique keys |
@@ -66,8 +66,8 @@ human_verification:
 | `DictusKeyboard/Views/SpecialKeyButton.swift` | Shift, Delete, Space, Return, Globe keys | VERIFIED | ShiftState 3-machine, delete repeat-on-hold via Task.sleep, globe via advanceToNextInputMode |
 | `DictusKeyboard/Models/KeyboardLayout.swift` | AZERTY layout data | VERIFIED | Full French AZERTY: letters (10-10-8 + function row), numbers, symbols layers |
 | `DictusKeyboard/InputView.swift` | UIInputView for audio feedback | VERIFIED | UIInputView subclass with UIInputViewAudioFeedback, assigned as controller inputView |
-| `DictusApp/DictusApp.entitlements` | App Group entitlement | VERIFIED | `group.com.pivi.dictus` |
-| `DictusKeyboard/DictusKeyboard.entitlements` | App Group entitlement | VERIFIED | `group.com.pivi.dictus` |
+| `DictusApp/DictusApp.entitlements` | App Group entitlement | VERIFIED | `group.com.kowalski.keys` |
+| `DictusKeyboard/DictusKeyboard.entitlements` | App Group entitlement | VERIFIED | `group.com.kowalski.keys` |
 | `DictusKeyboard/Info.plist` | Extension config | VERIFIED | RequestsOpenAccess=true, PrimaryLanguage=fr-FR, IsASCIICapable=true |
 | `DictusCore/Tests/DictusCoreTests/DictusCoreTests.swift` | Unit tests | VERIFIED | 6 tests covering AppGroup, DictationStatus, SharedKeys, diagnostic |
 
@@ -91,7 +91,7 @@ human_verification:
 |-------------|------------|-------------|--------|----------|
 | DUX-05 | 1.2 | Dictation flow uses two-process architecture | SATISFIED | MicKey triggers `dictus://dictate` from keyboard extension, DictationCoordinator handles in DictusApp, writes result to App Group, KeyboardState reads back via Darwin notification. Full round-trip implemented. |
 | APP-05 | 1.2 | App handles `dictus://dictate` URL scheme to receive dictation requests from keyboard extension | SATISFIED | Info.plist registers URL scheme, DictusApp.swift `.onOpenURL` routes to `startDictation()` |
-| APP-06 | 1.1 | All shared data passes through App Group (`group.com.pivi.dictus`) | SATISFIED | `AppGroup.swift` is single access point, both entitlements configured, DictationCoordinator writes and KeyboardState reads exclusively via `AppGroup.defaults` |
+| APP-06 | 1.1 | All shared data passes through App Group (`group.com.kowalski.keys`) | SATISFIED | `AppGroup.swift` is single access point, both entitlements configured, DictationCoordinator writes and KeyboardState reads exclusively via `AppGroup.defaults` |
 | KBD-01 | 1.3 | User can switch to Dictus keyboard via globe key | SATISFIED | `GlobeKey` in `SpecialKeyButton.swift` calls `advanceToNextInputMode()`, Info.plist registers as keyboard service. UAT test 3: pass. |
 | KBD-04 | 1.3 | Keyboard remains functional without Full Access | SATISFIED | `FullAccessBanner` shown but typing unconditional, `playInputClick()` gated on hasFullAccess, MicKey disabled when no Full Access. UAT test 10: pass. |
 

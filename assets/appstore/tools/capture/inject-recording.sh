@@ -21,15 +21,15 @@
 set -euo pipefail
 UDID="$1"
 DUR="${2:-14}"
-GROUP=$(xcrun simctl get_app_container "$UDID" com.pivi.dictus groups | awk -F'\t' '/group.solutions.pivi.dictus/{print $2}')
-PL="$GROUP/Library/Preferences/group.solutions.pivi.dictus"
+GROUP=$(xcrun simctl get_app_container "$UDID" com.kowalski.keys groups | awk -F'\t' '/group.com.kowalski.keys/{print $2}')
+PL="$GROUP/Library/Preferences/group.com.kowalski.keys"
 w() { xcrun simctl spawn "$UDID" defaults write "$PL" "$@"; }
 now() { python3 -c "import time; print(time.time())"; }
 post() { xcrun simctl spawn "$UDID" notifyutil -p "$1"; }
 
 w dictus.dictationStatus recording
 w dictus.recordingHeartbeat -string "$(now)"
-post com.pivi.dictus.statusChanged
+post com.kowalski.keys.statusChanged
 START=$(now)
 i=0
 while python3 -c "import sys,time; sys.exit(0 if time.time()-$START < $DUR else 1)"; do
@@ -48,11 +48,11 @@ PY
   w dictus.waveformEnergy -data "$HEX"
   w dictus.recordingElapsedSeconds -float "$(python3 -c "print(round($T - $START + 3.0, 2))")"
   w dictus.recordingHeartbeat -string "$T"
-  post com.pivi.dictus.waveformUpdate
+  post com.kowalski.keys.waveformUpdate
   i=$((i + 1))
 done
 # Leave the keyboard idle again.
 w dictus.dictationStatus idle
 xcrun simctl spawn "$UDID" defaults delete "$PL" dictus.waveformEnergy 2>/dev/null || true
 xcrun simctl spawn "$UDID" defaults delete "$PL" dictus.recordingHeartbeat 2>/dev/null || true
-post com.pivi.dictus.statusChanged
+post com.kowalski.keys.statusChanged

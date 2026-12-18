@@ -24,9 +24,9 @@ Repo: `/projects/kowalski-keys`, branch `kowalski`. The original remote is `upst
 ## Phase 1: sideload-ready build (do these in order)
 
 ### Task 1.1: bundle and app-group IDs
-- Replace every `com.pivi.dictus` with `com.kowalski.keys` (bundle IDs in the pbxproj
+- Replace every `com.kowalski.keys` with `com.kowalski.keys` (bundle IDs in the pbxproj
   and anywhere else in the repo, Swift and plist included).
-- Replace every `group.solutions.pivi.dictus` with `group.com.kowalski.keys`
+- Replace every `group.com.kowalski.keys` with `group.com.kowalski.keys`
   (entitlements files, `DictusCore/Sources/DictusCore/AppGroup.swift`, anything else).
 - Check with `grep -rn "pivi" --include=*.swift --include=*.plist --include=*.entitlements --include=*.pbxproj .`
   Only comments, URLs or docs may still mention pivi. Report what is left.

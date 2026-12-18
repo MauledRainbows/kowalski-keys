@@ -113,7 +113,7 @@ public final class AdaptiveTouch {
         var personal: SpatialDecoder.Keys?
     }
     private var keysCache: KeysCache?
-    private static let writer = DispatchQueue(label: "solutions.pivi.dictus.adaptive-touch.writer", qos: .utility)
+    private static let writer = DispatchQueue(label: "com.kowalski.keys.adaptive-touch.writer", qos: .utility)
 
     /// `defaults` holds the reset generation (the App Group's in the keyboard; nil in the
     /// bench, which no reset reaches).

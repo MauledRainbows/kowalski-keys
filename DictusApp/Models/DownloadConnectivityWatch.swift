@@ -53,7 +53,7 @@ final class DownloadConnectivityWatch: @unchecked Sendable {
     /// Serialises every member below, and is the queue the monitor, the timer and the
     /// lifecycle handlers all report on. One thread of control, which is what makes
     /// `@unchecked Sendable` true here.
-    private let queue = DispatchQueue(label: "solutions.pivi.dictus.download-connectivity")
+    private let queue = DispatchQueue(label: "com.kowalski.keys.download-connectivity")
 
     private var monitor: NWPathMonitor?
     private var timer: DispatchSourceTimer?

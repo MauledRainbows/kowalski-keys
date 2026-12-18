@@ -11,7 +11,7 @@
 # model folder and the ANEMLL checkout it references do not exist otherwise.
 name: AneHarness
 options:
-  bundleIdPrefix: com.pivi.dictus
+  bundleIdPrefix: com.kowalski.keys
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -42,16 +42,16 @@ targets:
     # at the authored files instead.
     #
     # No entitlements file at all, and #268 asked for one. The harness was first
-    # built with `group.solutions.pivi.dictus` so its results would come out
+    # built with `group.com.kowalski.keys` so its results would come out
     # through DictusApp's persistent-log export, the way D1's did. Signing
     # refuses it:
     #
     #   error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't
-    #   support the group.solutions.pivi.dictus App Group.
+    #   support the group.com.kowalski.keys App Group.
     #   error: No Accounts: Add a new account in Accounts settings.
     #
     # The three profiles on this machine that carry that group are bound to
-    # com.pivi.dictus, .keyboard and .widgets; a new bundle id needs the
+    # com.kowalski.keys, .keyboard and .widgets; a new bundle id needs the
     # capability enabled in the developer portal, which needs an authenticated
     # Xcode. So the results leave the phone from the app's own Documents
     # directory instead — `devicectl device copy from --domain-type
@@ -59,7 +59,7 @@ targets:
     # UIFileSharingEnabled puts them in the Files app as a fallback.
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.pivi.dictus.anebench
+        PRODUCT_BUNDLE_IDENTIFIER: com.kowalski.keys.anebench
         DEVELOPMENT_TEAM: 9B8B36C2FA
         CODE_SIGN_STYLE: Automatic
         INFOPLIST_FILE: App/Info.plist

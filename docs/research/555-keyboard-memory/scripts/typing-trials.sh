@@ -3,8 +3,8 @@
 # last 6 English keyboard-bench sentences typed on it, then 30 s idle:
 # phys_footprint and phys_footprint_peak.
 UDID=${UDID:?set UDID to your own simulator}
-GROUP_DIR=$(xcrun simctl get_app_container $UDID com.pivi.dictus groups | awk -F'\t' '$1=="group.solutions.pivi.dictus"{print $2}')
-PLIST="$GROUP_DIR/Library/Preferences/group.solutions.pivi.dictus.plist"
+GROUP_DIR=$(xcrun simctl get_app_container $UDID com.kowalski.keys groups | awk -F'\t' '$1=="group.com.kowalski.keys"{print $2}')
+PLIST="$GROUP_DIR/Library/Preferences/group.com.kowalski.keys.plist"
 kbpid(){ ps -axo pid,command | grep "$UDID" | grep 'DictusKeyboard.appex/DictusKeyboard' | grep -v grep | awk '{print $1}' | head -1; }
 show(){ xcrun simctl terminate $UDID com.apple.reminders >/dev/null 2>&1; xcrun simctl launch $UDID com.apple.reminders >/dev/null; sleep 3; axe tap --label Rappel --udid $UDID >/dev/null 2>&1; sleep 2.5; }
 fp(){ footprint -p $(kbpid) --noCategories -f bytes | awk '/phys_footprint:/{a=$2} /phys_footprint_peak:/{b=$2} END{printf "%.1f (peak %.1f)", a/1048576, b/1048576}'; }

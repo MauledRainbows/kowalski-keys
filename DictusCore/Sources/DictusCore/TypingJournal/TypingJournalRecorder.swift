@@ -83,7 +83,7 @@ public final class TypingJournalRecorder: @unchecked Sendable {
     private let isToggleOn: @Sendable () -> Bool
     private let now: @Sendable () -> Date
     private var sink: Sink
-    private let flushQueue = DispatchQueue(label: "com.pivi.dictus.typingjournal", qos: .utility)
+    private let flushQueue = DispatchQueue(label: "com.kowalski.keys.typingjournal", qos: .utility)
 
     private var enabled = false
     private var field = FieldState.unknown

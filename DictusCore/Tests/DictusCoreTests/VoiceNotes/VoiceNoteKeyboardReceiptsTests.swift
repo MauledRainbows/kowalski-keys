@@ -105,7 +105,7 @@ final class VoiceNoteKeyboardReceiptsTests: XCTestCase {
             DarwinNotificationName.voiceNoteResultReady
         ]
         let name = DarwinNotificationName.voiceNoteKeyboardReceipt as String
-        XCTAssertEqual(name, "com.pivi.dictus.voiceNoteKeyboardReceipt")
+        XCTAssertEqual(name, "com.kowalski.keys.voiceNoteKeyboardReceipt")
         XCTAssertFalse(others.map { $0 as String }.contains(name))
     }
 }

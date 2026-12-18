@@ -120,7 +120,7 @@ final class SwipeTypingController {
     private var previewInFlight = false
     private var lastPreviewAt: TimeInterval = 0
     /// Decodes while the finger moves, for the bar, off the main thread.
-    private static let previewQueue = DispatchQueue(label: "com.pivi.dictus.swipe-preview", qos: .userInitiated)
+    private static let previewQueue = DispatchQueue(label: "com.kowalski.keys.swipe-preview", qos: .userInitiated)
     /// Hex's preview cadence: at most one decode every 70 ms while the finger moves.
     static let previewInterval: TimeInterval = 0.07
 

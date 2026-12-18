@@ -32,7 +32,7 @@ This is the recipe the skill was proven on (no model installed, so the chain mus
 .claude/skills/verify-dictus-ios/scripts/drive.sh full-access
 .claude/skills/verify-dictus-ios/scripts/drive.sh select-keyboard
 .claude/skills/verify-dictus-ios/scripts/drive.sh wait-log '<KBD> .*fullAccess=true' 15
-xcrun simctl terminate <udid> com.pivi.dictus   # force the cold-start path
+xcrun simctl terminate <udid> com.kowalski.keys   # force the cold-start path
 M=$(.claude/skills/verify-dictus-ios/scripts/drive.sh log-mark)
 .claude/skills/verify-dictus-ios/scripts/drive.sh kbd mic
 .claude/skills/verify-dictus-ios/scripts/drive.sh wait-log '<KBD> keyboardMicTapped' 15 "$M"
@@ -43,7 +43,7 @@ M=$(.claude/skills/verify-dictus-ios/scripts/drive.sh log-mark)
 
 The mic is not in the accessibility tree: `kbd mic` taps `inputView`'s trailing edge, 28 pt below its top. The four log lines are the proof, in that order (except the last, which may be written before `dictationFailed`: two processes, two write queues). `scripts/simulator-smoke-test.sh` runs the same chain as a pass/fail test.
 
-**With a model, end to end** (run on 2026-10-20 for the screen map; only when the task asks for a recording, since it records the room). Install a model first (`models.transcription`), grant the simulator's microphone with `xcrun simctl privacy <udid> grant microphone com.pivi.dictus`, then `full-access` and `select-keyboard`. Warm the app with one take first: the first mic tap after Full Access is a cold start that brings DictusApp forward on « Dictée en cours »; tap the « ◀ Safari » breadcrumb at (35, 39) pt to go back, then ✕ to cancel that take.
+**With a model, end to end** (run on 2026-10-20 for the screen map; only when the task asks for a recording, since it records the room). Install a model first (`models.transcription`), grant the simulator's microphone with `xcrun simctl privacy <udid> grant microphone com.kowalski.keys`, then `full-access` and `select-keyboard`. Warm the app with one take first: the first mic tap after Full Access is a cold start that brings DictusApp forward on « Dictée en cours »; tap the « ◀ Safari » breadcrumb at (35, 39) pt to go back, then ✕ to cancel that take.
 
 ```bash
 M=$(.claude/skills/verify-dictus-ios/scripts/drive.sh log-mark)
@@ -55,7 +55,7 @@ axe tap -x 357 -y 559 --udid <udid>     # ✓: the overlay's right pill, same pl
 xcrun simctl io <udid> screenshot <run>/undo.png    # at once: « Annuler » lasts 8 s
 ```
 
-The proof is the sequence `<KBD> statusChanged … to=recording`, `<APP> transcriptionStarted`, `<APP> transcriptionCompleted … words=N`, `<KBD> keyboardTextInserted`, `<APP> polishHandoff step=finished outcome=inserted chars=N`. The log never prints the text; `dictus.lastPolishedTranscription` in the App Group plist holds it (`plutil -p "$GROUP_DIR/Library/Preferences/group.solutions.pivi.dictus.plist"`). Screenshot `kbd.transcribing` with `simctl io … screenshot` in a loop right after ✓: `evidence.sh` is too slow for a state that lasts a few seconds.
+The proof is the sequence `<KBD> statusChanged … to=recording`, `<APP> transcriptionStarted`, `<APP> transcriptionCompleted … words=N`, `<KBD> keyboardTextInserted`, `<APP> polishHandoff step=finished outcome=inserted chars=N`. The log never prints the text; `dictus.lastPolishedTranscription` in the App Group plist holds it (`plutil -p "$GROUP_DIR/Library/Preferences/group.com.kowalski.keys.plist"`). Screenshot `kbd.transcribing` with `simctl io … screenshot` in a loop right after ✓: `evidence.sh` is too slow for a state that lasts a few seconds.
 
 This recipe proves the insertion and captures the undo **state** only: it does not tap « Annuler », so `dictation.undo-insert` itself (the inserted text removed) is not verified by it. « Annuler » sits in the bar's left slot, where ☰ is (`kbd menu` taps that spot); a run that wants the proof taps it within the 8 s and checks the field is back to what it held before the dictation.
 

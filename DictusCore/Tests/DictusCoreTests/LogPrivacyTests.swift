@@ -143,7 +143,7 @@ final class LogPrivacyTests: XCTestCase {
             .appLaunched(version: "1.2"),
             .appLaunchState(state: "background"),
             // The background session's identifier, a constant of the app (#707).
-            .appBackgroundSessionEvents(identifier: "com.pivi.dictus.model-download"),
+            .appBackgroundSessionEvents(identifier: "com.kowalski.keys.model-download"),
             .appDidBecomeActive,
             .appWillResignActive,
             .appDidEnterBackground,

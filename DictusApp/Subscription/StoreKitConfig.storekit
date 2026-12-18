@@ -15,7 +15,7 @@
           "locale" : "en_US"
         }
       ],
-      "productID" : "solutions.pivi.dictus.pro.lifetime2",
+      "productID" : "com.kowalski.keys.pro.lifetime2",
       "referenceName" : "Dictus Pro Lifetime",
       "type" : "NonConsumable"
     }
@@ -59,7 +59,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "solutions.pivi.dictus.pro.monthly",
+          "productID" : "com.kowalski.keys.pro.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Dictus Pro Monthly",
           "subscriptionGroupID" : "D1C70A01",
@@ -87,7 +87,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "solutions.pivi.dictus.pro.yearly",
+          "productID" : "com.kowalski.keys.pro.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Dictus Pro Yearly",
           "subscriptionGroupID" : "D1C70A01",

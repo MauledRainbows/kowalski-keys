@@ -13,7 +13,7 @@ A local Swift Package providing all cross-process foundation types shared betwee
 
 **Files created:**
 - `DictusCore/Package.swift` — Swift 5.9 package manifest, iOS 16.0 minimum, test target included
-- `DictusCore/Sources/DictusCore/AppGroup.swift` — Single source of truth for App Group identifier (`group.com.pivi.dictus`) and shared UserDefaults/container access
+- `DictusCore/Sources/DictusCore/AppGroup.swift` — Single source of truth for App Group identifier (`group.com.kowalski.keys`) and shared UserDefaults/container access
 - `DictusCore/Sources/DictusCore/DictationStatus.swift` — `Codable` enum (idle/requested/recording/transcribing/ready/failed) written to shared UserDefaults
 - `DictusCore/Sources/DictusCore/SharedKeys.swift` — Centralized UserDefaults key constants with `dictus.` prefix
 - `DictusCore/Sources/DictusCore/DarwinNotifications.swift` — Cross-process Darwin notification helper; fixed C function pointer capture with module-level registry
@@ -24,13 +24,13 @@ A local Swift Package providing all cross-process foundation types shared betwee
 ### DictusApp Target
 - `DictusApp/DictusApp.swift` — `@main` SwiftUI App; runs `AppGroupDiagnostic.run()` in `init()`
 - `DictusApp/ContentView.swift` — Runs diagnostics via `.task {}`, renders `DiagnosticView` with green/red SF Symbol indicators
-- `DictusApp/DictusApp.entitlements` — App Group `group.com.pivi.dictus`
+- `DictusApp/DictusApp.entitlements` — App Group `group.com.kowalski.keys`
 - `DictusApp/Info.plist` — `NSMicrophoneUsageDescription` set for Phase 2 prep
 
 ### DictusKeyboard Extension Target
 - `DictusKeyboard/KeyboardViewController.swift` — `UIInputViewController` subclass using `UIHostingController` to host SwiftUI; runs diagnostic in `#if DEBUG viewDidLoad()`
 - `DictusKeyboard/KeyboardRootView.swift` — Placeholder view (216pt height, "Next Keyboard" button); full AZERTY layout deferred to Plan 1.3
-- `DictusKeyboard/DictusKeyboard.entitlements` — App Group `group.com.pivi.dictus`
+- `DictusKeyboard/DictusKeyboard.entitlements` — App Group `group.com.kowalski.keys`
 - `DictusKeyboard/Info.plist` — `RequestsOpenAccess=true`, `PrimaryLanguage=fr-FR`, `IsASCIICapable=true`, `NSExtensionPrincipalClass=KeyboardViewController`
 
 ### Xcode Project (`Dictus.xcodeproj/project.pbxproj`)
@@ -38,7 +38,7 @@ A local Swift Package providing all cross-process foundation types shared betwee
 - `APPLICATION_EXTENSION_API_ONLY = YES` on DictusKeyboard (equivalent to `EXTENSION_SAFE_API_ONLY`)
 - Both targets at iOS 16.0 minimum deployment target
 - `XCLocalSwiftPackageReference` linking `DictusCore` to both targets via `XCSwiftPackageProductDependency`
-- Both `DictusApp` (com.pivi.dictus) and `DictusKeyboard` (com.pivi.dictus.keyboard) bundle IDs configured
+- Both `DictusApp` (com.kowalski.keys) and `DictusKeyboard` (com.kowalski.keys.keyboard) bundle IDs configured
 
 ---
 
@@ -50,7 +50,7 @@ A local Swift Package providing all cross-process foundation types shared betwee
 | `xcodebuild -scheme DictusKeyboard … build` | BUILD SUCCEEDED |
 | `swift test` in DictusCore/ | 6/6 tests passed |
 | No extension-unsafe API warnings | Confirmed |
-| Both entitlements contain `group.com.pivi.dictus` | Confirmed |
+| Both entitlements contain `group.com.kowalski.keys` | Confirmed |
 | `RequestsOpenAccess = true` in keyboard Info.plist | Confirmed |
 | `PrimaryLanguage = fr-FR` in keyboard Info.plist | Confirmed |
 | iOS 16.0 minimum deployment target | Confirmed |
@@ -82,6 +82,6 @@ A local Swift Package providing all cross-process foundation types shared betwee
 2. `test(core)`: add DictusCoreTests covering AppGroup, DictationStatus, SharedKeys
 3. `feat(app)`: create DictusApp SwiftUI entry point and ContentView with diagnostic display
 4. `feat(keyboard)`: create DictusKeyboard extension with UIHostingController pattern
-5. `feat(config)`: add App Group entitlements group.com.pivi.dictus to both targets
+5. `feat(config)`: add App Group entitlements group.com.kowalski.keys to both targets
 6. `feat(config)`: configure Info.plist for both targets
 7. `feat(project)`: create Xcode project with DictusApp + DictusKeyboard targets

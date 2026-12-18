@@ -156,7 +156,7 @@ extension View {
 @main
 struct DictusApp: App {
     @AppStorage("hasCompletedOnboarding",
-                store: UserDefaults(suiteName: "group.com.pivi.dictus"))
+                store: UserDefaults(suiteName: "group.com.kowalski.keys"))
     private var hasCompletedOnboarding = false
 
     var body: some Scene {
@@ -325,7 +325,7 @@ Text("Description text")
 
 ### Pitfall 6: App Group UserDefaults Not Syncing for New Settings
 **What goes wrong:** Settings changes in the main app are not reflected in the keyboard extension.
-**Why it happens:** Standard `UserDefaults.standard` doesn't share with extensions. Must use `UserDefaults(suiteName: "group.com.pivi.dictus")`.
+**Why it happens:** Standard `UserDefaults.standard` doesn't share with extensions. Must use `UserDefaults(suiteName: "group.com.kowalski.keys")`.
 **How to avoid:** All new SharedKeys (language, hapticsEnabled, hasCompletedOnboarding) must use `AppGroup.defaults` -- the pattern already established in DictusCore.
 **Warning signs:** Keyboard still using old settings after user changes preferences.
 
@@ -371,7 +371,7 @@ func isDictusKeyboardInstalled() -> Bool {
         guard let identifier = mode.value(forKey: "identifier") as? String else {
             return false
         }
-        return identifier.contains("com.pivi.dictus")
+        return identifier.contains("com.kowalski.keys")
     }
 }
 

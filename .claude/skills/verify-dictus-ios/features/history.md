@@ -40,10 +40,10 @@ D=.claude/skills/verify-dictus-ios/scripts/drive.sh
 source <(grep -E '^(UDID|GROUP_DIR)=' "$DICTUS_VERIFY_RUN/run.env")
 # Free user: the launch starts the reverse trial; end it with Réglages → Developer → « End the trial now ».
 # Pro user instead: $D set-default dictus.debugProEntitlementForced -bool YES
-xcrun simctl terminate "$UDID" com.pivi.dictus
+xcrun simctl terminate "$UDID" com.kowalski.keys
 cp <seed>/polish_events.jsonl "$GROUP_DIR/"              # one PolishDebugEntry JSON per line
 cp <seed>/transcription_history.json "$GROUP_DIR/"       # Pro case only: a JSON array of TranscriptionRecord
-xcrun simctl launch "$UDID" com.pivi.dictus
+xcrun simctl launch "$UDID" com.kowalski.keys
 $D tab Réglages
 $D tap-label "Effacer l’historique"                      # Pro with one record: "Effacer l’historique, 1"
 $D tap-label "Tout supprimer"

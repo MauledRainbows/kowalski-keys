@@ -16,8 +16,8 @@ First beta build distributed to testers, with open-source repo ready for contrib
 ### Developer account & signing
 - **Enrollment type**: Individual (Pierre Vivière), not Organisation — faster, no D-U-N-S needed, migration to Organisation possible later
 - **Account not yet purchased** — Pierre will enroll before Phase 16 execution. Plan assumes account will be ready with a new Team ID
-- **Bundle ID**: Keep `com.pivi.dictus` unchanged — no App Group migration risk
-- **App Group**: Keep `group.com.pivi.dictus` unchanged
+- **Bundle ID**: Keep `com.kowalski.keys` unchanged — no App Group migration risk
+- **App Group**: Keep `group.com.kowalski.keys` unchanged
 - **Migration**: Only the `DEVELOPMENT_TEAM` value changes in project.pbxproj (from `QN58279822` to new Team ID)
 - Pierre will provide the new Team ID when enrolled
 
@@ -61,8 +61,8 @@ First beta build distributed to testers, with open-source repo ready for contrib
 - `PersistentLog` system (Phase 11): Bug report template can reference log export feature
 
 ### Established Patterns
-- Bundle ID: `com.pivi.dictus` (app), `com.pivi.dictus.keyboard` (extension)
-- App Group: `group.com.pivi.dictus`
+- Bundle ID: `com.kowalski.keys` (app), `com.kowalski.keys.keyboard` (extension)
+- App Group: `group.com.kowalski.keys`
 - Current Team ID: `QN58279822` (personal team — will change)
 - Entitlements: `DictusApp/DictusApp.entitlements`, `DictusKeyboard/DictusKeyboard.entitlements`
 - Code signing: Automatic in Xcode (`CODE_SIGN_STYLE = Automatic`)

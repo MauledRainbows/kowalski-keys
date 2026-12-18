@@ -7885,7 +7885,7 @@ default	21:44:26.472666+0200	Spotlight	-[_UIRemoteKeyboards signalToProxyKeyboar
 default	21:44:26.472706+0200	Spotlight	TX setWindowContextID:2167673975 windowState:Enabled level:4.0
     focusContext:<private>
 default	21:44:26.472743+0200	SpringBoard	Update page state transition to progress 0.652778
-default	21:44:26.472752+0200	Spotlight	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:26.472752+0200	Spotlight	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:26.472760+0200	Spotlight	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:26.472784+0200	Spotlight	Received state update for 8677 (xpcservice<com.wispr.flowapp.flowboard(no host)>{vt hash: 0}{definition:com.wispr.flowapp.flowboard[extension][system]}, running-active-NotVisible
 default	21:44:26.473079+0200	SpringBoard	[app<com.apple.Spotlight>:7203] Setting process task state to: Running
@@ -19043,7 +19043,7 @@ default	21:44:28.688581+0200	backboardd	Received state update for 1840 (osservic
 default	21:44:28.688590+0200	backboardd	Received state update for 74 (osservice<com.apple.backboardd>, running-NotVisible
 default	21:44:28.688595+0200	backboardd	Received state update for 8639 (osservice<com.apple.PosterBoard>, running-suspended-NotVisible
 default	21:44:28.688605+0200	backboardd	Received state update for 8242 (osservice<com.apple.replaykitangel>, running-suspended-NotVisible
-default	21:44:28.688611+0200	backboardd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:28.688611+0200	backboardd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:28.688616+0200	backboardd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
 default	21:44:28.688626+0200	backboardd	Received state update for 6959 (osservice<com.apple.email.maild>, running-NotVisible
 default	21:44:28.688632+0200	backboardd	Received state update for 1908 (app<com.apple.chrono.WidgetRenderer-Default((null))>, running-active-NotVisible
@@ -19726,7 +19726,7 @@ default	21:44:28.852389+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:28.852395+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:28.852406+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:28.852411+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:28.852420+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:28.852420+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:28.852430+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:28.852436+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:28.852447+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -19802,7 +19802,7 @@ default	21:44:28.857784+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:28.857789+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:28.857795+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:28.857800+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:28.857950+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:28.857950+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:28.857968+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:28.857975+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:28.857981+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -19852,7 +19852,7 @@ default	21:44:28.860538+0200	audiomxd	Received state update for 7203 (app<com.ap
 default	21:44:28.860544+0200	Flow	Not push traits update to screen for new style 1, <UIWindowScene: 0x10ef7ce00> (847E9E6F-E3BC-4181-9F64-AD5AD51E377B)
 default	21:44:28.860551+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:28.860555+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:28.860569+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:28.860569+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:28.860582+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:28.860668+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:28.860683+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -21350,7 +21350,7 @@ default	21:44:29.210256+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:29.210309+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:29.210396+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:29.210534+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:29.210614+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:29.210614+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:29.210655+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:29.210702+0200	kernel	/System/Library/Frameworks/AudioToolbox.framework/XPCServices/AudioConverterHighCapacityService.xpc/AudioConverterHighCapacityService[8684] ==> autobox
 default	21:44:29.211194+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
@@ -21594,7 +21594,7 @@ default	21:44:29.232650+0200	audiomxd	Received state update for 8237 (app<com.ap
 default	21:44:29.232716+0200	siriknowledged	[0x85f060780] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
 default	21:44:29.232801+0200	bluetoothd	Received unknown event 1447 from WCM/UCM
 default	21:44:29.232809+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:29.232872+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:29.232872+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:29.232897+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:29.232985+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:29.233254+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -27870,8 +27870,8 @@ default	21:44:29.936664+0200	audiomxd	AudioSessionServerImpNotificationHandlers.
 default	21:44:29.936753+0200	storekitd	nw_protocol_instance_report_ready [C57.1.1.1:2] Calling notify with interface <private> for flow_registration <private>
 default	21:44:29.936858+0200	audiomxd	           AQMEIO_HAL.cpp:1688  kBluetoothAudioDevicePropertySpatialAudioUserEnableFeature = 1, err = 0
 default	21:44:29.936863+0200	audiomxd	           AQMEIO_HAL.cpp:1693  Port has Bluetooth spatial audio enabled
-default	21:44:29.936870+0200	audiomxd	SpatializationManager.cpp:614   Returning cached value mEntitlementsCache[kUntrackedHeadphoneEntitlement][com.pivi.dictus.keyboard] = 0
-default	21:44:29.936876+0200	audiomxd	SpatializationManager.cpp:614   Returning cached value mEntitlementsCache[k3rdPartyUntrackedHeadphoneEntitlement][com.pivi.dictus.keyboard] = 0
+default	21:44:29.936870+0200	audiomxd	SpatializationManager.cpp:614   Returning cached value mEntitlementsCache[kUntrackedHeadphoneEntitlement][com.kowalski.keys.keyboard] = 0
+default	21:44:29.936876+0200	audiomxd	SpatializationManager.cpp:614   Returning cached value mEntitlementsCache[k3rdPartyUntrackedHeadphoneEntitlement][com.kowalski.keys.keyboard] = 0
 default	21:44:29.936898+0200	audiomxd	           AQMEIO_HAL.cpp:1555  User-selected BT device category is 0
 default	21:44:29.936954+0200	storekitd	[C57.1.1.1 IPv4#00cd3d0d:443 ready channel-flow (satisfied (Path is satisfied), viable, interface: utun4, ipv4, dns, uses wifi, LQM: unknown)] event: path:migrated @0.518s, uuid: 3B3E2330-B173-4E90-ADE8-E9310BB69B71
 default	21:44:29.936978+0200	storekitd	[C57.1.1 Hostname#e5918ac6:443 ready resolver (satisfied (Path is satisfied), interface: utun4, ipv4, dns, uses wifi, LQM: unknown)] event: path:migrated @0.518s, uuid: 015A0BF3-84FD-4F29-A9FC-0F4918403688
@@ -27889,9 +27889,9 @@ default	21:44:29.937895+0200	mediaremoted	       SessionCore_iOS.mm:311   Sessio
 default	21:44:29.937911+0200	mediaremoted	       SessionCore_iOS.mm:315   Session 0x72e779 posting AVAudioSessionAvailableOutputsChangeNotification
 default	21:44:29.938047+0200	audiomxd	           AQMEIO_HAL.cpp:1688  kBluetoothAudioDevicePropertySpatialAudioUserEnableFeature = 1, err = 0
 default	21:44:29.938054+0200	audiomxd	           AQMEIO_HAL.cpp:1693  Port has Bluetooth spatial audio enabled
-default	21:44:29.938066+0200	audiomxd	           AQMEIO_HAL.cpp:1914  user spatial mode for app com.pivi.dictus.keyboard: 1
+default	21:44:29.938066+0200	audiomxd	           AQMEIO_HAL.cpp:1914  user spatial mode for app com.kowalski.keys.keyboard: 1
 default	21:44:29.938071+0200	audiomxd	SpatializationManager.cpp:184   Spatial info for session ID = 0x72e7aa: {
-	App bundle ID = com.pivi.dictus.keyboard
+	App bundle ID = com.kowalski.keys.keyboard
 	Route = head-tracked headphones
 	contentType = 'soun'
 	mSpatialMode = 1
@@ -30634,7 +30634,7 @@ default	21:44:30.311796+0200	audiomxd	Received state update for 7203 (app<com.ap
 default	21:44:30.311893+0200	WidgetRenderer_Activities	sceneOfRecord: sceneID: activity:F9F03832-A99F-44FA-BDD7-153DDD280889:0xcbea4c500  persistentID: activity:F9F03832-A99F-44FA-BDD7-153DDD280889:0xcbea4c500
 default	21:44:30.311925+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:30.311940+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-NotVisible
-default	21:44:30.311959+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:30.311959+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:30.311966+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:30.311979+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:30.311985+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -31613,7 +31613,7 @@ default	21:44:30.414002+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:30.414009+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:30.414014+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:30.414020+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-NotVisible
-default	21:44:30.414026+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:30.414026+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:30.414036+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:30.414041+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:30.414047+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -32104,7 +32104,7 @@ error	21:44:30.451086+0200	kernel	Sandbox: com.apple.WebKit.GPU(8687) deny(1) ma
 default	21:44:30.451132+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:30.451139+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:30.451145+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-NotVisible
-default	21:44:30.451152+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:30.451152+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:30.451159+0200	bluetoothd	 StopAdvertising tech=1
 default	21:44:30.451188+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:30.451194+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
@@ -32244,7 +32244,7 @@ default	21:44:30.460134+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:30.460156+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:30.460163+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:30.460186+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-NotVisible
-default	21:44:30.460272+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:30.460272+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:30.460303+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:30.460351+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:30.460525+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -32858,7 +32858,7 @@ default	21:44:30.520932+0200	runningboardd	SecTaskLoadEntitlements: failed to ge
 default	21:44:30.520952+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:30.520967+0200	runningboardd	SecTaskLoadEntitlements: failed to get cs_flags, error=3, pid=8686
 default	21:44:30.520972+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-NotVisible
-default	21:44:30.520982+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:30.520982+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:30.520993+0200	runningboardd	SecTaskLoadEntitlements: failed to get cs_flags, error=3, pid=8686
 default	21:44:30.520999+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:30.521014+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
@@ -33086,7 +33086,7 @@ default	21:44:30.535725+0200	Flow	<<<< AVPlayerItem >>>> -[AVPlayerItem _updateI
 default	21:44:30.535759+0200	Flow	<<<< AVPlayerItem >>>> -[AVPlayerItem _updateItemIdentifierForCoordinatedPlayback]_block_invoke: <I/WAB.03|0x1334a2360> setting coordination identifier to (null)
 default	21:44:30.535765+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-NotVisible
 default	21:44:30.535783+0200	Flow	<<<< AVPlayerItem >>>> -[AVPlayerItem _updateItemIdentifierForCoordinatedPlayback]_block_invoke: <I/WAB.04|0x1334a0630> setting coordination identifier to (null)
-default	21:44:30.535795+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:30.535795+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:30.535815+0200	SpringBoard	Received state update for 8687 (xpcservice<com.apple.WebKit.GPU([app<com.wispr.flowapp(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>:8682])>{vt hash: 223737757}[uuid:934967A7-FF36-442D-A59B-4ED64CDDBC7B]{definition:com.apple.WebKit.GPU[extension][client]}, running-active-NotVisible
 default	21:44:30.535820+0200	mediaplaybackd	<<<< CELESTE >>>> playerceleste_beginInterruptionInternal: [0x74a8be200] Calling to re-evaluate route configuration
 default	21:44:30.535895+0200	mediaplaybackd	<<<< FigAirPlay_Route >>>> airplayRoute_updateRouteInformation: [0x74ad49c00] P/XM Called. Current route: (null) [pb: 0 t: [0x0] ][sc: 0x0][buf: 0x0][lpb: 1][usc:0]
@@ -37135,7 +37135,7 @@ default	21:44:31.672761+0200	SpringBoard	[0xcb1ff9140:com.apple.Spotlight(FBScen
 default	21:44:31.672938+0200	SpringBoard	[0xcb1ff9140:com.apple.Spotlight(FBSceneManager):searchScreen] Scene action [Forward Event][0x306a] completed with success: 1
 default	21:44:31.673080+0200	backboardd	Cancel ramp, touch mitigation
 default	21:44:31.673221+0200	audiomxd	-CMSessionMgr- CMSessionMgrHandleApplicationStateChange: Client com.apple.Spotlight with pid '7203' is not allowed to play in the background AND does not continue AirPlaying video when device locks
-default	21:44:31.673266+0200	Spotlight	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:31.673266+0200	Spotlight	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:31.673280+0200	Spotlight	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:31.673285+0200	Spotlight	sceneOfRecord: sceneID: searchScreen  persistentID: searchScreen
 default	21:44:31.673300+0200	audiomxd	          SSServerImp.cpp:1447  pid 7203(Spotlight)
@@ -37882,7 +37882,7 @@ default	21:44:31.821144+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:31.821151+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-Visible
 default	21:44:31.821157+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:31.821163+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-NotVisible
-default	21:44:31.821171+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:31.821171+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:31.821177+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:31.821410+0200	Spotlight	sceneOfRecord: sceneID: searchScreen  persistentID: searchScreen
 default	21:44:31.821424+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
@@ -38102,7 +38102,7 @@ default	21:44:31.844413+0200	Spotlight	[0xd2731f840] activating connection: mach
 default	21:44:31.844425+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:31.844477+0200	runningboardd	Removed last relative-start-date-defining assertion for process app<com.apple.chrono.WidgetRenderer-Activities(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>
 default	21:44:31.844485+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-NotVisible
-default	21:44:31.844492+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:31.844492+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:31.844501+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:31.844508+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:31.844515+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -41596,7 +41596,7 @@ default	21:44:32.514275+0200	wifid	__WiFiDeviceManagerEvaluateAPEnvironment: WiF
 default	21:44:32.514377+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-Visible
 default	21:44:32.514394+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:32.514447+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:32.514463+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:32.514463+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:32.514834+0200	WirelessRadioManagerd	<private>
 default	21:44:32.514847+0200	WirelessRadioManagerd	<private>
 default	21:44:32.514861+0200	WirelessRadioManagerd	<private>
@@ -51017,7 +51017,7 @@ default	21:44:35.415220+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:35.415226+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:35.415234+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:35.415240+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:35.415247+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:35.415247+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:35.415255+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:35.415261+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:35.415266+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -51385,7 +51385,7 @@ default	21:44:35.434555+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:35.434566+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:35.434578+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:35.434611+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:35.434628+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:35.434628+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:35.434648+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:35.434653+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:35.434659+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -56633,7 +56633,7 @@ default	21:44:37.756608+0200	Spotlight	policyStatus:<BKSHIDEventDeliveryPolicyOb
 default	21:44:37.756927+0200	Spotlight	sceneOfRecord: sceneID: searchScreen  persistentID: searchScreen
 default	21:44:37.758131+0200	Spotlight	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-suspended-NotVisible
 default	21:44:37.758243+0200	Spotlight	Scene target of keyboard event deferring environment did change: 0; scene: UIWindowScene: 0xd27175e00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:searchScreen
-default	21:44:37.758321+0200	Spotlight	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:37.758321+0200	Spotlight	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:37.758331+0200	Spotlight	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:37.758337+0200	Spotlight	Received state update for 8677 (xpcservice<com.wispr.flowapp.flowboard(no host)>{vt hash: 0}{definition:com.wispr.flowapp.flowboard[extension][system]}, running-active-NotVisible
 default	21:44:37.758672+0200	Flow	moveFromPlacement, updated placements from: <UITrackingElementPlacementInitialPosition>, to: <UIInputViewSetPlacementOnScreen>
@@ -58464,7 +58464,7 @@ default	21:44:38.099893+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:38.099920+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:38.099925+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:38.099958+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:38.099975+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:38.099975+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:38.099982+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:38.099989+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:38.099996+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -58806,7 +58806,7 @@ default	21:44:38.167239+0200	locationd	{"msg":"#sbim client arrow state changed"
 default	21:44:38.167249+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
 default	21:44:38.167704+0200	Keyboard	[0x105831500] invalidated because the client process (pid 7203) either cancelled the connection or exited
 default	21:44:38.167891+0200	Keyboard	[u 02985CCC-E780-4F47-9696-EFB886648C80] [<private>(<private>)] host connection from pid 7203 invalidated
-default	21:44:38.167905+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:38.167905+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:38.167980+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:38.168024+0200	locationd	{"msg":"#sbim client arrow state changed", "Client":"p\/System\/Library\/PrivateFrameworks\/BulletinBoard.framework:p\/System\/Library\/LocationBundles\/NavdLocationBundleiOS.bundle", "entityClass":"SystemService", "oldArrowState":"ReceivingLocationInformation", "newArrowState":"Off", "dueToDeauthorization":0}
 default	21:44:38.168080+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
@@ -58851,7 +58851,7 @@ default	21:44:38.171014+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:44:38.171021+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-active-NotVisible
 default	21:44:38.171029+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:44:38.171034+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:44:38.171040+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:44:38.171040+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:44:38.171049+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:44:38.171056+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:44:38.171061+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -132801,7 +132801,7 @@ default	21:45:05.637115+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:45:05.637224+0200	audiomxd	Received state update for 7203 (app<com.apple.Spotlight((null))>, running-suspended-NotVisible
 default	21:45:05.637243+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:45:05.637264+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:45:05.637274+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:45:05.637274+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:45:05.637280+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:45:05.637286+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:45:05.637293+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -132950,7 +132950,7 @@ default	21:45:05.680363+0200	backboardd	Received state update for 1840 (osservic
 default	21:45:05.680382+0200	backboardd	Received state update for 74 (osservice<com.apple.backboardd>, running-NotVisible
 default	21:45:05.680407+0200	backboardd	Received state update for 8639 (osservice<com.apple.PosterBoard>, running-suspended-NotVisible
 default	21:45:05.680428+0200	backboardd	Received state update for 8242 (osservice<com.apple.replaykitangel>, running-suspended-NotVisible
-default	21:45:05.680447+0200	backboardd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:45:05.680447+0200	backboardd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:45:05.680457+0200	backboardd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
 default	21:45:05.680464+0200	backboardd	Received state update for 6959 (osservice<com.apple.email.maild>, running-NotVisible
 default	21:45:05.680613+0200	chronod	[com.wispr.flowapp::com.wispr.flowapp.Widgets:Attributes type: FlowAttributes:F9F03832-A99F-44FA-BDD7-153DDD280889] reload: succeeded
@@ -132983,7 +132983,7 @@ default	21:45:05.681241+0200	audiomxd	Received state update for 55 (osservice<co
 default	21:45:05.681247+0200	audiomxd	Received state update for 6686 (osservice<com.apple.relatived>, running-NotVisible
 default	21:45:05.681255+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:45:05.681263+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:45:05.681272+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:45:05.681272+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:45:05.681461+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:45:05.681474+0200	runningboardd	Acquiring assertion targeting [xpcservice<com.wispr.flowapp.Widgets([osservice<com.apple.chronod>:1833])>{vt hash: 12234597}[uuid:1A674C65-27BA-4490-BC2C-F18601170C06]{definition:com.wispr.flowapp.Widgets[extension][client]}:8685] from originator [osservice<com.apple.chronod>:1833] with description <RBSAssertionDescriptor| "[flowapp.Widgets-043292B91AA8]" ID:63570-1833-1023877 target:8685 attributes:[
 	<RBSDomainAttribute| domain:"com.apple.chronod" name:"WaitForWidgetSuspension" sourceEnvironment:"(null)">
@@ -133072,7 +133072,7 @@ default	21:45:05.686333+0200	audiomxd	Received state update for 55 (osservice<co
 default	21:45:05.686341+0200	audiomxd	Received state update for 6686 (osservice<com.apple.relatived>, running-NotVisible
 default	21:45:05.686347+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:45:05.686356+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:45:05.686362+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:45:05.686362+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:45:05.686373+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:45:05.686381+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:45:05.686387+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -134090,7 +134090,7 @@ default	21:45:06.019166+0200	audiomxd	Received state update for 55 (osservice<co
 default	21:45:06.019179+0200	audiomxd	Received state update for 6686 (osservice<com.apple.relatived>, running-NotVisible
 default	21:45:06.019186+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:45:06.020611+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:45:06.020634+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:45:06.020634+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:45:06.020653+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:45:06.020664+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:45:06.020673+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -134272,7 +134272,7 @@ default	21:45:06.056915+0200	audiomxd	Received state update for 6686 (osservice<
 error	21:45:06.056921+0200	kernel	Sandbox: com.apple.WebKit.Networking(8700) deny(1) mach-lookup com.apple.diagnosticd
 default	21:45:06.056926+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:45:06.056932+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:45:06.056943+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:45:06.056943+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 error	21:45:06.056956+0200	kernel	1 duplicate report for Sandbox: com.apple.WebKit.Networking(8700) deny(1) mach-lookup com.apple.diagnosticd
 error	21:45:06.056961+0200	kernel	Sandbox: com.apple.WebKit.GPU(8699) deny(1) mach-lookup com.apple.diagnosticd
 default	21:45:06.056967+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
@@ -134424,7 +134424,7 @@ default	21:45:06.095092+0200	audiomxd	Received state update for 55 (osservice<co
 default	21:45:06.095105+0200	audiomxd	Received state update for 6686 (osservice<com.apple.relatived>, running-NotVisible
 default	21:45:06.095112+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:45:06.095118+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:45:06.095128+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:45:06.095128+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:45:06.095139+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:45:06.095148+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:45:06.095154+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -142141,15 +142141,15 @@ default	21:45:08.023633+0200	runningboardd	_resolveProcessWithIdentifier pid 869
 default	21:45:08.023648+0200	runningboardd	Resolved pid 8694 to [osservice<com.apple.modelcatalogd>:8694]
 default	21:45:08.023710+0200	audiomxd	           AQMEIO_HAL.cpp:1688  kBluetoothAudioDevicePropertySpatialAudioUserEnableFeature = 1, err = 0
 default	21:45:08.023716+0200	audiomxd	           AQMEIO_HAL.cpp:1693  Port has Bluetooth spatial audio enabled
-default	21:45:08.023730+0200	audiomxd	SpatializationManager.cpp:614   Returning cached value mEntitlementsCache[kUntrackedHeadphoneEntitlement][com.pivi.dictus.keyboard] = 0
-default	21:45:08.023737+0200	audiomxd	SpatializationManager.cpp:614   Returning cached value mEntitlementsCache[k3rdPartyUntrackedHeadphoneEntitlement][com.pivi.dictus.keyboard] = 0
+default	21:45:08.023730+0200	audiomxd	SpatializationManager.cpp:614   Returning cached value mEntitlementsCache[kUntrackedHeadphoneEntitlement][com.kowalski.keys.keyboard] = 0
+default	21:45:08.023737+0200	audiomxd	SpatializationManager.cpp:614   Returning cached value mEntitlementsCache[k3rdPartyUntrackedHeadphoneEntitlement][com.kowalski.keys.keyboard] = 0
 default	21:45:08.023752+0200	runningboardd	existingInstance is: (null)
 default	21:45:08.023777+0200	audiomxd	           AQMEIO_HAL.cpp:1555  User-selected BT device category is 0
 default	21:45:08.023818+0200	audiomxd	           AQMEIO_HAL.cpp:1688  kBluetoothAudioDevicePropertySpatialAudioUserEnableFeature = 1, err = 0
 default	21:45:08.023824+0200	audiomxd	           AQMEIO_HAL.cpp:1693  Port has Bluetooth spatial audio enabled
-default	21:45:08.023947+0200	audiomxd	           AQMEIO_HAL.cpp:1914  user spatial mode for app com.pivi.dictus.keyboard: 1
+default	21:45:08.023947+0200	audiomxd	           AQMEIO_HAL.cpp:1914  user spatial mode for app com.kowalski.keys.keyboard: 1
 default	21:45:08.023958+0200	audiomxd	SpatializationManager.cpp:184   Spatial info for session ID = 0x72e7aa: {
-	App bundle ID = com.pivi.dictus.keyboard
+	App bundle ID = com.kowalski.keys.keyboard
 	Route = head-tracked headphones
 	contentType = 'soun'
 	mSpatialMode = 1
@@ -142511,7 +142511,7 @@ default	21:45:08.042877+0200	MobileNotes	Deactivation reason removed: 12; deacti
 default	21:45:08.042882+0200	MobileNotes	Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
 default	21:45:08.042901+0200	MobileNotes	-[RTIInputSystemClient _modifyTextEditingAllowedForReason:notify:animated:modifyAllowancesBlock:completion:]  Text editing allowed did change (editingAllowedAfter = YES)
 default	21:45:08.042906+0200	MobileNotes	-[RTIInputSystemClient _beginSessionWithID:forServices:force:]  Begin text input session. sessionID = <private>, options = <private>
-default	21:45:08.042912+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.pivi.dictus
+default	21:45:08.042912+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.kowalski.keys
 default	21:45:08.042918+0200	SpringBoard	[<private>] updatePickedRoutesIfNeeded(skipNotify:)
 default	21:45:08.043044+0200	SpringBoard	RX com.apple.mobilenotes(8597) setDeactivating:N
 default	21:45:08.043056+0200	SpringBoard	[<private>] requesting userPreferredInputDevice for <private> is nil
@@ -143715,7 +143715,7 @@ default	21:45:08.313333+0200	biomed	BMResourceContainerManager received containe
 default	21:45:08.313340+0200	SpringBoard	<<<< AVInputDevice (FigRouteDescriptor) >>>> AVInputDeviceGetDeviceTypeAndSubTypeFromRouteDescriptor: AudioRouteName is MicrophoneBuiltIn, BT Endpoint is (null)
 default	21:45:08.313383+0200	SpringBoard	<<<< AVInputDevice (FigRouteDescriptor) >>>> AVInputDeviceGetDeviceTypeAndSubTypeFromRouteDescriptor: AudioRouteName is MicrophoneBuiltIn, BT Endpoint is (null)
 default	21:45:08.313401+0200	biomed	BMResourceContainerManager routing request to DataVault container
-default	21:45:08.313450+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.pivi.dictus
+default	21:45:08.313450+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.kowalski.keys
 default	21:45:08.313482+0200	biomed	BMResourceContainerManager received container request for resource: <private> with access mode: read-only
 default	21:45:08.313488+0200	biomed	BMResourceContainerManager routing request to DataVault container
 default	21:45:08.313568+0200	siriknowledged	[BiomeAccess] CCDataResourceReadAccess obtained access assertion for <private> using useCase: SiriEntityMatcher
@@ -148443,7 +148443,7 @@ default	21:45:09.811115+0200	audiomxd	Received state update for 6686 (osservice<
 default	21:45:09.811124+0200	audiomxd	Received state update for 8237 (app<com.apple.Music(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>, running-active-NotVisible
 default	21:45:09.811130+0200	audiomxd	Received state update for 8690 (xpcservice<com.apple.WebKit.WebContent([app<com.wispr.flowapp(41133329-6D68-4F72-8FF6-D1E1A8BBDF72)>:8682])>{vt hash: 71395982}[uuid:ECF91BAA-1B7D-47CB-AD7F-C6CE95E6215F]{definition:com.apple.WebKit.WebContent[extension][client]}, none-NotVisible
 default	21:45:09.811202+0200	audiomxd	Received state update for 8597 (app<com.apple.mobilenotes(7FB81FE9-67D0-49A9-B119-8C6E25D1CCA7)>, running-active-Visible
-default	21:45:09.811211+0200	audiomxd	Received state update for 8673 (xpcservice<com.pivi.dictus.keyboard(no host)>{vt hash: 0}{definition:com.pivi.dictus.keyboard[extension][system]}, running-suspended-NotVisible
+default	21:45:09.811211+0200	audiomxd	Received state update for 8673 (xpcservice<com.kowalski.keys.keyboard(no host)>{vt hash: 0}{definition:com.kowalski.keys.keyboard[extension][system]}, running-suspended-NotVisible
 default	21:45:09.811223+0200	audiomxd	Received state update for 106 (osservice<com.apple.CommCenter>, running-NotVisible
 default	21:45:09.811228+0200	audiomxd	Received state update for 201 (osservice<com.apple.nearbyd>, running-NotVisible
 default	21:45:09.811359+0200	audiomxd	Received state update for 1831 (osservice<com.apple.sharingd>, running-NotVisible
@@ -162165,7 +162165,7 @@ default	21:45:11.648333+0200	mediaplaybackd	  <private>
 default	21:45:11.648375+0200	mediaplaybackd	  <private>
 default	21:45:11.648387+0200	mediaplaybackd	  <private>
 default	21:45:11.648397+0200	mediaplaybackd	  <private>
-default	21:45:11.648403+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.pivi.dictus
+default	21:45:11.648403+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.kowalski.keys
 default	21:45:11.648749+0200	mediaplaybackd	  <private>
 default	21:45:11.649300+0200	mediaplaybackd	  <private>
 default	21:45:11.649403+0200	bluetoothd	Sensor Streaming Config Message received from device "40:DA:5C:74:28:A3", version -> 1
@@ -164409,7 +164409,7 @@ default	21:45:11.985986+0200	SpringBoard	MRUOutputDeviceAsset output devices sym
 )
 default	21:45:11.986016+0200	chronod	Received state update for 8618 (xpcservice<com.apple.Music.MusicWidgets([osservice<com.apple.chronod>:1833])>{vt hash: 170847785}[uuid:607DC1EA-7E34-4358-89A3-DEAE13BA1294]{definition:com.apple.Music.MusicWidgets[extension][client]}, running-active-NotVisible
 default	21:45:11.986212+0200	SpringBoard	MRUListeningModeController update secondary bluetooth to listening mode: (null) | (null) | device: (null)
-default	21:45:11.986251+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.pivi.dictus
+default	21:45:11.986251+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.kowalski.keys
 default	21:45:11.986363+0200	SpringBoard	       SessionCore_iOS.mm:315   Session 0x72e57d posting AVAudioSessionAvailableOutputsChangeNotification
 default	21:45:11.986422+0200	audiomxd	Received state update for 8618 (xpcservice<com.apple.Music.MusicWidgets([osservice<com.apple.chronod>:1833])>{vt hash: 170847785}[uuid:607DC1EA-7E34-4358-89A3-DEAE13BA1294]{definition:com.apple.Music.MusicWidgets[extension][client]}, running-active-NotVisible
 error	21:45:11.986442+0200	kernel	System Policy: siriknowledged(8617) deny(1) file-read-metadata /private/var/mobile/Library/Biome
@@ -165465,7 +165465,7 @@ default	21:45:12.129615+0200	SpringBoard	<<<< AVInputDevice (FigRouteDescriptor)
 default	21:45:12.129621+0200	SpringBoard	[<private>] availableInputDevices is empty
 default	21:45:12.129652+0200	SpringBoard	[<private>] updatePickedRoutesIfNeeded(skipNotify:)
 default	21:45:12.129678+0200	SpringBoard	[<private>] requesting userPreferredInputDevice for <private> is nil
-default	21:45:12.129704+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.pivi.dictus
+default	21:45:12.129704+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.kowalski.keys
 default	21:45:12.129724+0200	SpringBoard	[0xcbe9bcc80] activating connection: mach=true listener=false peer=false name=com.apple.bluetooth.xpc
 default	21:45:12.129746+0200	dasd	Can't complete, <private> - not running, cancelling instead!
 default	21:45:12.129771+0200	biomed	Incoming connection from chronod(1833)
@@ -166026,7 +166026,7 @@ default	21:45:12.216958+0200	identityservicesd	_pendingCloudEnable: NO, _support
 default	21:45:12.216989+0200	cloudd	Operation <CKDModifyRecordsOperation: 0xcd5191500; 6D0388026DB2C7B1 (RCEL)  State: Modify Records, QoS: Utility>, setting current request from <CKDModifyRecordsURLRequest: 0xcd4bc3480 B3C10F09-8D4C-4E1A-A6E7-0183EB035864> to (null)
 default	21:45:12.217005+0200	identityservicesd	-[IMDispatchTimer update] {self: 0xcea3217c0, _timerSource: <private>, timerStart: 35787734741380, timerInterval: 18446744073709551615, timerLeeway: 100000000, newInterval: 10, repeats: NO}
 default	21:45:12.217039+0200	audiomxd	              HALS_IOEngine2.cpp:2687  HALS_IOEngine2::_StopIO(75) called on Context 146  current state: Prewarm: 1 Play: 0 State: Prewarmed
-default	21:45:12.217045+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.pivi.dictus
+default	21:45:12.217045+0200	audiomxd	-FigRoutingContext- routingContext_CopyPredictedSelectedRouteDescriptor: BundleID to query is: com.kowalski.keys
 default	21:45:12.217055+0200	mediaremoted	Request: Endpoint.volumeControlCapabilitiesForOutputDeviceUID<75E35CD8-F57F-4B4A-8850-A08ABCA671A0> for endpoint=LOCAL-AirPods Pro de Pierre, outputDevice=40:DA:5C:74:28:A3
 default	21:45:12.217081+0200	mediaremoted	Response: Endpoint.volumeControlCapabilitiesForOutputDeviceUID<75E35CD8-F57F-4B4A-8850-A08ABCA671A0> returned <<private>> in 0.0001 seconds
 default	21:45:12.217104+0200	mediaremoted	[0xca8ddd7c0] Connection returned listener port: 0x125bb

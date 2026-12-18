@@ -62,7 +62,7 @@ final class BackgroundModelDownloadService: NSObject, @unchecked Sendable {
 
     /// Stable across launches, which is the whole point: recreating a session with this
     /// identifier is what reconnects the app to transfers the system kept running.
-    static let sessionIdentifier = "com.pivi.dictus.model-download"
+    static let sessionIdentifier = "com.kowalski.keys.model-download"
 
     /// Bytes per aligned range request.
     ///
@@ -99,7 +99,7 @@ final class BackgroundModelDownloadService: NSObject, @unchecked Sendable {
     private override init() {
         let queue = OperationQueue()
         queue.maxConcurrentOperationCount = 1
-        queue.name = "solutions.pivi.dictus.model-download"
+        queue.name = "com.kowalski.keys.model-download"
         self.queue = queue
         super.init()
     }

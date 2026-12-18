@@ -108,8 +108,8 @@ The CONTEXT.md says "recording controlled from keyboard UI." This means:
 3. **Cancel recording**: Same pattern, keyboard writes "cancel" signal -> DictusApp discards audio
 
 This requires **new Darwin notification names** for keyboard-to-app signaling (currently only app-to-keyboard exists):
-- `com.pivi.dictus.stopRecording` (keyboard -> app)
-- `com.pivi.dictus.cancelRecording` (keyboard -> app)
+- `com.kowalski.keys.stopRecording` (keyboard -> app)
+- `com.kowalski.keys.cancelRecording` (keyboard -> app)
 
 And **new DictationStatus cases** or SharedKeys for waveform data forwarding:
 - `SharedKeys.waveformEnergy` -- serialized `[Float]` array written by DictusApp during recording

@@ -658,12 +658,12 @@ results come out the way D1's did". Signing refuses it:
 
 ```text
 error: Provisioning profile "iOS Team Provisioning Profile: *" doesn't support
-the group.solutions.pivi.dictus App Group.
+the group.com.kowalski.keys App Group.
 error: No Accounts: Add a new account in Accounts settings.
 ```
 
 The three profiles on this machine carrying that group are bound to
-`com.pivi.dictus`, `.keyboard` and `.widgets`; a new bundle id needs the
+`com.kowalski.keys`, `.keyboard` and `.widgets`; a new bundle id needs the
 capability enabled in the developer portal, which needs an authenticated Xcode.
 The substance of the requirement — self-running, self-recording, nothing to tap
 while backgrounded — is unaffected. The results land in the app's own Documents
@@ -762,7 +762,7 @@ xcodebuild build -project AneHarness.xcodeproj -scheme AneHarness -configuration
 xcrun devicectl device install app --device <device-id> \
   build/DerivedData/Build/Products/Debug-iphoneos/AneHarness.app
 xcrun devicectl device process launch --device <device-id> --terminate-existing \
-  com.pivi.dictus.anebench
+  com.kowalski.keys.anebench
 
 # Poll Documents/phase.txt until it reads waiting-for-background (~2 min the first
 # time, ~5 s after), then background the harness without touching the phone:
@@ -770,5 +770,5 @@ xcrun devicectl device process launch --device <device-id> com.apple.Preferences
 
 # Poll again until phase.txt reads done (~45 s), then:
 xcrun devicectl device copy from --device <device-id> --domain-type appDataContainer \
-  --domain-identifier com.pivi.dictus.anebench --source Documents --destination ./out
+  --domain-identifier com.kowalski.keys.anebench --source Documents --destination ./out
 ```

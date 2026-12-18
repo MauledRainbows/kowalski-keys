@@ -8,7 +8,7 @@
 
 Phase 16 covers the final step to beta: migrating code signing to a professional developer account, adding Privacy Manifests, archiving and uploading to App Store Connect, distributing via TestFlight, and making the GitHub repo presentable for contributors. This is primarily a configuration and documentation phase with minimal code changes.
 
-The project is well-positioned. Code signing uses `Automatic` style, so switching the DEVELOPMENT_TEAM value in 4 places in `project.pbxproj` is the only code-level signing change. The App Group ID (`group.com.pivi.dictus`) stays the same -- the key risk is ensuring the new provisioning profiles include this App Group capability. Privacy Manifest is straightforward: the app uses UserDefaults (App Group) extensively but does NOT use file timestamp APIs, disk space APIs, or system boot time APIs based on code analysis.
+The project is well-positioned. Code signing uses `Automatic` style, so switching the DEVELOPMENT_TEAM value in 4 places in `project.pbxproj` is the only code-level signing change. The App Group ID (`group.com.kowalski.keys`) stays the same -- the key risk is ensuring the new provisioning profiles include this App Group capability. Privacy Manifest is straightforward: the app uses UserDefaults (App Group) extensively but does NOT use file timestamp APIs, disk space APIs, or system boot time APIs based on code analysis.
 
 **Primary recommendation:** Do signing migration and Privacy Manifest first, then archive+upload as a validation gate before investing time in documentation (README, CONTRIBUTING, issue templates). If the binary is rejected, documentation effort is wasted context.
 
@@ -18,8 +18,8 @@ The project is well-positioned. Code signing uses `Automatic` style, so switchin
 ### Locked Decisions
 - **Enrollment type**: Individual (Pierre Viviere), not Organisation -- faster, no D-U-N-S needed
 - **Account not yet purchased** -- Pierre will enroll before Phase 16 execution. Plan assumes account will be ready with a new Team ID
-- **Bundle ID**: Keep `com.pivi.dictus` unchanged -- no App Group migration risk
-- **App Group**: Keep `group.com.pivi.dictus` unchanged
+- **Bundle ID**: Keep `com.kowalski.keys` unchanged -- no App Group migration risk
+- **App Group**: Keep `group.com.kowalski.keys` unchanged
 - **Migration**: Only the `DEVELOPMENT_TEAM` value changes in project.pbxproj (from `QN58279822` to new Team ID)
 - **Privacy policy**: Create `PRIVACY.md` in repo root -- bilingual (French + English)
 - **Privacy Manifest**: Create `PrivacyInfo.xcprivacy` for both DictusApp and DictusKeyboard targets
@@ -171,7 +171,7 @@ The project uses `CODE_SIGN_STYLE = Automatic` for all targets. Migration steps:
 3. Xcode auto-generates provisioning profiles for both targets
 4. Verify App Group capability is present in both profiles (Signing & Capabilities tab)
 
-**No entitlements file changes needed** -- both `DictusApp.entitlements` and `DictusKeyboard.entitlements` already correctly declare `group.com.pivi.dictus`.
+**No entitlements file changes needed** -- both `DictusApp.entitlements` and `DictusKeyboard.entitlements` already correctly declare `group.com.kowalski.keys`.
 
 ### App Store Connect App Listing
 
@@ -179,7 +179,7 @@ Required fields for creating the app:
 - Platform: iOS
 - Name: Dictus
 - Primary language: French
-- Bundle ID: com.pivi.dictus (must match exactly)
+- Bundle ID: com.kowalski.keys (must match exactly)
 - SKU: dictus-ios (or similar unique string)
 - Privacy Policy URL: required for keyboard extensions with Full Access
 

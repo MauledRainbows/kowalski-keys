@@ -23,7 +23,7 @@
 @end
 
 __attribute__((constructor)) static void installRouteLossShim(void) {
-    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.pivi.dictus"]) { return; }
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.kowalski.keys"]) { return; }
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 200 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
         [NSNotificationCenter.defaultCenter
             postNotificationName:AVAudioSessionRouteChangeNotification

@@ -10,7 +10,7 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>solutions.pivi.dictus.morning-testflight</string>
+	<string>com.kowalski.keys.morning-testflight</string>
 	<key>ProgramArguments</key>
 	<array>
 		<string>/bin/bash</string>

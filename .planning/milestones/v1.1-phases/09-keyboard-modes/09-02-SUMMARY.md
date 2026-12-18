@@ -97,7 +97,7 @@ None - no external service configuration required.
 ## Next Phase Readiness
 - All three keyboard modes render correctly based on KeyboardMode.active
 - Ready for Plan 09-03 (settings mode picker) to let users switch between modes
-- Mode can be tested by setting UserDefaults value in App Group: `UserDefaults(suiteName: "group.com.pivi.dictus")?.set("micro", forKey: "dictus.keyboardMode")`
+- Mode can be tested by setting UserDefaults value in App Group: `UserDefaults(suiteName: "group.com.kowalski.keys")?.set("micro", forKey: "dictus.keyboardMode")`
 
 ---
 *Phase: 09-keyboard-modes*

@@ -138,14 +138,14 @@ Do not read a mechanism into that. The ad-hoc signed build carries an *empty* en
 
 ```bash
 xcrun simctl install <udid> build/DerivedData/Build/Products/Debug-iphonesimulator/DictusApp.app
-xcrun simctl launch <udid> com.pivi.dictus
+xcrun simctl launch <udid> com.kowalski.keys
 ```
 
 ```
-com.pivi.dictus: 84714
+com.kowalski.keys: 84714
 ```
 
-Bundle identifiers: app `com.pivi.dictus`, keyboard `com.pivi.dictus.keyboard`, widgets `com.pivi.dictus.widgets`.
+Bundle identifiers: app `com.kowalski.keys`, keyboard `com.kowalski.keys.keyboard`, widgets `com.kowalski.keys.widgets`.
 
 **A launch failure** exits non-zero and names the domain:
 
@@ -173,8 +173,8 @@ xcrun simctl spawn <udid> log show --last 10m --style compact \
 ```
 
 ```
-… [app<com.pivi.dictus>:24394] … status:<RBSProcessExitStatus| domain:frontboard(10) code:force-quit(0xfbfbfbfb)>
-… [app<com.pivi.dictus>:31271] … status:<RBSProcessExitStatus| domain:signal(2) code:SIGSEGV(11)>
+… [app<com.kowalski.keys>:24394] … status:<RBSProcessExitStatus| domain:frontboard(10) code:force-quit(0xfbfbfbfb)>
+… [app<com.kowalski.keys>:31271] … status:<RBSProcessExitStatus| domain:signal(2) code:SIGSEGV(11)>
 ```
 
 `force-quit` is `simctl terminate`; a signal is a crash. Do not wait for a `.ips`: a SIGSEGV killed here produced no crash report under `~/Library/Logs/DiagnosticReports/`.
@@ -182,11 +182,11 @@ xcrun simctl spawn <udid> log show --last 10m --style compact \
 Container paths, when you need the app's own state:
 
 ```bash
-xcrun simctl get_app_container <udid> com.pivi.dictus groups
+xcrun simctl get_app_container <udid> com.kowalski.keys groups
 ```
 
 ```
-group.solutions.pivi.dictus	/Users/…/Devices/<udid>/data/Containers/Shared/AppGroup/3B7549C4-…
+group.com.kowalski.keys	/Users/…/Devices/<udid>/data/Containers/Shared/AppGroup/3B7549C4-…
 ```
 
 `dictus_debug.log` sits at the root of that directory.
@@ -392,7 +392,7 @@ xcrun simctl status_bar <udid> override \
 **App language, per launch** — the cheapest way to shoot both locales:
 
 ```bash
-xcrun simctl launch <udid> com.pivi.dictus -AppleLanguages '(en)' -AppleLocale en_US
+xcrun simctl launch <udid> com.kowalski.keys -AppleLanguages '(en)' -AppleLocale en_US
 ```
 
 Verified: the same screen renders `Commencer` without it and `Get started` with it. This changes the app only; the system UI stays in the device language.
@@ -430,7 +430,7 @@ For a device you keep:
 ```bash
 xcrun simctl status_bar <udid> clear
 xcrun simctl ui <udid> appearance light
-xcrun simctl uninstall <udid> com.pivi.dictus
+xcrun simctl uninstall <udid> com.kowalski.keys
 ```
 
 `uninstall` also deletes the App Group container, so `dictus_debug.log` and every persisted preference go with it. Read what you need first.
@@ -458,10 +458,10 @@ xcrun simctl spawn <udid> pluginkit -m -v -p com.apple.keyboard-service
 ```
 
 ```
-     com.pivi.dictus.keyboard(1.8.0)	657D5A4D-…	/Users/…/DictusApp.app/PlugIns/DictusKeyboard.appex
+     com.kowalski.keys.keyboard(1.8.0)	657D5A4D-…	/Users/…/DictusApp.app/PlugIns/DictusKeyboard.appex
 ```
 
-`pkd` logs `Created plugin` for `com.pivi.dictus.keyboard(1.8.0)`, and SpringBoard lists it under `com.apple.keyboard-service`.
+`pkd` logs `Created plugin` for `com.kowalski.keys.keyboard(1.8.0)`, and SpringBoard lists it under `com.apple.keyboard-service`.
 
 **Enabling, without tapping through Settings.** The device's keyboard list is `AppleKeyboards` in its `.GlobalPreferences.plist`, and a third-party keyboard is a bare bundle identifier there, not the `locale@sw=` shape the built-ins use. Write it with `plistlib` while the device is shut down — section 6's technique:
 
@@ -470,7 +470,7 @@ d['AppleKeyboards'] = [
     'fr_FR@sw=AZERTY-French;hw=Automatic',
     'en_US@sw=QWERTY;hw=Automatic',
     'emoji@sw=Emoji',
-    'com.pivi.dictus.keyboard',
+    'com.kowalski.keys.keyboard',
 ]
 ```
 
@@ -526,7 +526,7 @@ exits 0 and raises an `Ouvrir dans « Dictus » ?` confirmation alert, which nee
 […] WARNING [audio] <APP> engineWarmUpFailed context=didBecomeActive error=modelReady=false
 ```
 
-No transcription model is installed, and installing one means the Models tab — a tap — plus a download. Recording never starts, so nothing is proven about capture. `xcrun simctl privacy <udid> grant microphone com.pivi.dictus` exits 0, but it was never put to use.
+No transcription model is installed, and installing one means the Models tab — a tap — plus a download. Recording never starts, so nothing is proven about capture. `xcrun simctl privacy <udid> grant microphone com.kowalski.keys` exits 0, but it was never put to use.
 
 Two things to know before trying: the simulator captures the **Mac's** input device, so a recording started here records the room Pierre is sitting in; and transcription runs on Mac silicon, so any timing measured in a simulator says nothing about the phone.
 

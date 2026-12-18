@@ -14,11 +14,11 @@ import Foundation
 /// making it a pure namespace for static constants (common Swift pattern).
 public enum ProProductID {
     /// Auto-renewable subscription, 1 month, no introductory offer.
-    public static let monthly = "solutions.pivi.dictus.pro.monthly"
+    public static let monthly = "com.kowalski.keys.pro.monthly"
 
     /// Auto-renewable subscription, 1 year, no introductory offer. The free trial is
     /// the app's own 14-day reverse trial (`ProTrial.durationDays`), not a StoreKit offer.
-    public static let yearly = "solutions.pivi.dictus.pro.yearly"
+    public static let yearly = "com.kowalski.keys.pro.yearly"
 
     /// Non-consumable one-off purchase (#54, #350).
     ///
@@ -27,7 +27,7 @@ public enum ProProductID {
     /// meaningless for a purchase that never renews. Being outside the group
     /// also means it can carry no introductory offer — free trials are a
     /// subscription feature.
-    public static let lifetime = "solutions.pivi.dictus.pro.lifetime2"
+    public static let lifetime = "com.kowalski.keys.pro.lifetime2"
 
     /// Every identifier `SubscriptionManager` asks StoreKit for.
     ///

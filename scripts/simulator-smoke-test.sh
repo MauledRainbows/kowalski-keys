@@ -57,9 +57,9 @@ case "$DEVICE_NAME" in
     ;;
 esac
 
-APP_ID=com.pivi.dictus
-KEYBOARD_ID=com.pivi.dictus.keyboard
-APP_GROUP=group.solutions.pivi.dictus
+APP_ID=com.kowalski.keys
+KEYBOARD_ID=com.kowalski.keys.keyboard
+APP_GROUP=group.com.kowalski.keys
 DERIVED_DATA=build/DerivedData
 APP_PATH="$DERIVED_DATA/Build/Products/Debug-iphonesimulator/DictusApp.app"
 

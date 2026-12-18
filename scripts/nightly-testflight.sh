@@ -3,7 +3,7 @@
 #
 # One slot, matin, run by launchd at 06:00 and 06:30 (install, uninstall and logs in
 # docs/nightly-testflight.md; Pierre's rule of 2026-11-27: one internal build a day):
-#   matin  06:00, 06:30  scripts/launchd/solutions.pivi.dictus.morning-testflight.plist
+#   matin  06:00, 06:30  scripts/launchd/com.kowalski.keys.morning-testflight.plist
 # Each run builds, or skips and says why, or fails and says where. Two outputs:
 #   ~/dev/proofs/nightly/<stem>.md              the summary, one screen
 #   ~/Library/Logs/dictus-nightly/<stem>.log    everything, credentials redacted

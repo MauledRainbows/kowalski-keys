@@ -24,10 +24,10 @@ Read first: `docs/agents/simulator.md` is the authority on what a simulator can 
 What it does, in order:
 
 1. Creates a new device `Dictus Verify <date>-<time>-<sha>` (iPhone 17, iOS 26.5 — not iOS 27, where the system may mount no third-party keyboard). It never reuses or erases an existing device.
-2. Writes the device language and the keyboard list (`AppleKeyboards` with `com.pivi.dictus.keyboard`, plus `AppleKeyboardsExpanded = 1`) into its `.GlobalPreferences.plist` while it is shut down.
+2. Writes the device language and the keyboard list (`AppleKeyboards` with `com.kowalski.keys.keyboard`, plus `AppleKeyboardsExpanded = 1`) into its `.GlobalPreferences.plist` while it is shut down.
 3. `simslim on <udid> --keep com.apple.remindd`, which boots it slimmed (~850 MB instead of ~3 GB), then `bootstatus`. Probes `axe describe-ui`.
 4. `xcodebuild -resolvePackageDependencies` then `xcodebuild build -scheme DictusApp -configuration Debug -destination platform=iOS Simulator,id=<udid> -derivedDataPath build/DerivedData`, **without** CI's `CODE_SIGNING_ALLOWED=NO` (an unsigned build gets no App Group container, so no `dictus_debug.log`). If the catalogs were clean before the build, records the hash of each `.xcstrings` the build rewrote (`xcstrings-build.sha`) and restores it.
-5. Installs, checks `pluginkit` lists `com.pivi.dictus.keyboard`, launches `com.pivi.dictus`.
+5. Installs, checks `pluginkit` lists `com.kowalski.keys.keyboard`, launches `com.kowalski.keys`.
 
 **Ready means all three**, because `simctl launch` exits 0 for an app that crashes a second later:
 
@@ -119,7 +119,7 @@ $D full-access
 $D select-keyboard
 $D wait-log '<KBD> .*fullAccess=true' 15
 $E 01-keyboard
-xcrun simctl terminate <udid> com.pivi.dictus      # force the cold-start path
+xcrun simctl terminate <udid> com.kowalski.keys      # force the cold-start path
 M=$($D log-mark)
 $D kbd mic
 $D wait-log '<KBD> keyboardMicTapped' 15 "$M"

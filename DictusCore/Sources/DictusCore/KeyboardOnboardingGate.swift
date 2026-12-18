@@ -37,7 +37,7 @@ public enum KeyboardOnboardingGate {
 
     /// DictusApp's bundle identifier, as host resolution reports it when the keyboard's
     /// host is a text field inside the app.
-    public static let dictusHostId = "com.pivi.dictus"
+    public static let dictusHostId = "com.kowalski.keys"
 
     /// The decision for one keyboard action.
     ///

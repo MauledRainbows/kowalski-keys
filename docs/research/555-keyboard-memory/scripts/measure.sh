@@ -7,8 +7,8 @@ LABEL=$1
 ROOT=$(git rev-parse --show-toplevel)
 OUT=$ROOT/build/m555/$LABEL
 mkdir -p "$OUT"; : > "$OUT/samples.tsv"; : > "$OUT/phases.tsv"
-GROUP_DIR=$(xcrun simctl get_app_container $UDID com.pivi.dictus groups | awk -F'\t' '$1=="group.solutions.pivi.dictus"{print $2}')
-PLIST="$GROUP_DIR/Library/Preferences/group.solutions.pivi.dictus.plist"
+GROUP_DIR=$(xcrun simctl get_app_container $UDID com.kowalski.keys groups | awk -F'\t' '$1=="group.com.kowalski.keys"{print $2}')
+PLIST="$GROUP_DIR/Library/Preferences/group.com.kowalski.keys.plist"
 mark() { echo -e "$(date +%s)\t$1" >> "$OUT/phases.tsv"; echo "$(date +%T) $1"; }
 kbpid() { ps -axo pid,command | grep "$UDID" | grep 'DictusKeyboard.appex/DictusKeyboard' | grep -v grep | awk '{print $1}' | head -1; }
 show_keyboard() {

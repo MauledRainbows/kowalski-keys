@@ -70,7 +70,7 @@ Prove the two-process dictation architecture works end-to-end on a real device. 
 ### Integration Points
 - Xcode workspace with two targets: DictusApp (main app) and DictusKeyboard (keyboard extension)
 - DictusCore SPM package for shared code between targets
-- App Group: group.com.pivi.dictus for cross-process data sharing
+- App Group: group.com.kowalski.keys for cross-process data sharing
 - URL scheme: dictus://dictate (keyboard → app) and dictus://return (app → keyboard)
 
 </code_context>

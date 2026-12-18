@@ -47,7 +47,7 @@ Fields: `feedback.name`, `feedback.email`, `feedback.type`, `feedback.message`, 
 
 - `feedback.attachLog` reads `0` on a fresh form whatever the type. `feedback.seeLog` exists only once it is `1`; tap the switch itself (x ≈ 340), a tap on the row's label does not toggle it.
 - A `429` keeps `feedback.retry` and `feedback.send` disabled until `Retry-After` has elapsed (60 s without the header), then both enable themselves. A stub answering `429` with `Retry-After: 45` shows both states within a minute.
-- « Partager à la place » writes `tmp/<UUID>/dictus-logs.txt` in the app container (only when the log is attached) and deletes the folder when the share sheet or the feedback sheet closes: `find "$(xcrun simctl get_app_container <udid> com.pivi.dictus data)/tmp" -name dictus-logs.txt`.
+- « Partager à la place » writes `tmp/<UUID>/dictus-logs.txt` in the app container (only when the log is attached) and deletes the folder when the share sheet or the feedback sheet closes: `find "$(xcrun simctl get_app_container <udid> com.kowalski.keys data)/tmp" -name dictus-logs.txt`.
 
 ## Gotchas
 

@@ -57,7 +57,7 @@ public enum ProTrialKeychainRead: Equatable {
 /// so no keychain entitlement is shared between the two targets and the default
 /// app-private access group is exactly the right scope.
 public struct SystemProTrialKeychain: ProTrialKeychain {
-    private let service = "solutions.pivi.dictus.proTrial"
+    private let service = "com.kowalski.keys.proTrial"
     private let account = "reverseTrial"
 
     public init() {}

@@ -169,7 +169,7 @@ Identified from codebase analysis:
 ### Pitfall 5: Signposter Data Not Visible
 **What goes wrong:** os_signpost instrument shows no data even though KeyTapSignposter is in the code
 **Why it happens:** Need to use the "os_signpost" instrument (not just "Points of Interest"), and must tap keys during the recording session
-**How to avoid:** Add "os_signpost" instrument to the Instruments template, filter by subsystem "com.pivi.dictus.keyboard" and category "KeyPress", type rapidly for 10+ seconds
+**How to avoid:** Add "os_signpost" instrument to the Instruments template, filter by subsystem "com.kowalski.keys.keyboard" and category "KeyPress", type rapidly for 10+ seconds
 
 ## Code Examples
 
