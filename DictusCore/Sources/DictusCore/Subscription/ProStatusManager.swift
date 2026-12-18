@@ -388,7 +388,7 @@ public final class ProStatusManager: ObservableObject {
     nonisolated public static var isProActiveStatic: Bool {
         // KOWALSKI: sideloaded build is always Pro, before any StoreKit or App Group state
         if PremiumFlags.sideloadBuild { return true }
-        entitlement(in: AppGroup.defaults, now: Date(), trialsEnabled: PremiumFlags.paywallVisible)
+        return entitlement(in: AppGroup.defaults, now: Date(), trialsEnabled: PremiumFlags.paywallVisible)
     }
 
     /// The entitlement rule against explicit inputs: which store, which instant, and

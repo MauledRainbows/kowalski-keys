@@ -69,6 +69,16 @@ jobs:
           rm -rf Payload/*.app/PlugIns/DictusShare.appex
           echo "Remaining PlugIns:"
           ls Payload/*.app/PlugIns
+          # CODE_SIGNING_ALLOWED=NO leaves the binaries unsigned, and SideStore re-signs
+          # with whatever entitlements are embedded, so ad-hoc sign inside out to carry
+          # the App Group entitlement into the app and the keyboard.
+          find Payload/*.app/Frameworks -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -exec codesign --force --sign - {} \; 2>/dev/null || true
+          codesign --force --sign - --entitlements DictusKeyboard/DictusKeyboard.entitlements Payload/*.app/PlugIns/DictusKeyboard.appex
+          codesign --force --sign - --entitlements DictusApp/DictusApp.entitlements Payload/*.app
+          echo "Embedded entitlements (keyboard):"
+          codesign -d --entitlements - --xml Payload/*.app/PlugIns/DictusKeyboard.appex | plutil -p -
+          echo "Embedded entitlements (app):"
+          codesign -d --entitlements - --xml Payload/*.app | plutil -p -
           zip -qry KowalskiKeys.ipa Payload
 
       - name: Upload IPA artifact
