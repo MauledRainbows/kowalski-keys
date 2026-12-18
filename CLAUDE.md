@@ -1,3 +1,5 @@
+> **FORK OVERRIDE (Kowalski Keys):** this is a personal fork. The upstream workflow below (GitHub project items, PRs to `develop`, TestFlight cuts, simulator/Mac steps, Pierre) does NOT apply. Follow `KOWALSKI_BRIEF.md` instead. Technical facts about the code below still apply.
+
 # CLAUDE.md — Dictus
 
 ## Projet
