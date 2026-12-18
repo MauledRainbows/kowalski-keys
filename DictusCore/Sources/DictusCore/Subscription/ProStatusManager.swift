@@ -386,6 +386,8 @@ public final class ProStatusManager: ObservableObject {
     /// path per surface. Since #593 it answers "paid or trial running", and no call site
     /// had to change for it.
     nonisolated public static var isProActiveStatic: Bool {
+        // KOWALSKI: sideloaded build is always Pro, before any StoreKit or App Group state
+        if PremiumFlags.sideloadBuild { return true }
         entitlement(in: AppGroup.defaults, now: Date(), trialsEnabled: PremiumFlags.paywallVisible)
     }
 

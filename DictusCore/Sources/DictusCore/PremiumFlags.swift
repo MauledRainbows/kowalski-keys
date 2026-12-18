@@ -26,9 +26,13 @@ import Foundation
 /// WHY an enum with no cases: a caseless enum can never be instantiated,
 /// making it a pure namespace for static constants (common Swift pattern).
 public enum PremiumFlags {
+    /// KOWALSKI: personal sideloaded build — Pro is unlocked everywhere, no paywall.
+    public static let sideloadBuild = true
+
     /// Controls whether users can see and reach the paywall.
     /// `false` = the app looks like there is no subscription at all.
-    public static let paywallVisible = true
+    // KOWALSKI: no paywall in the sideloaded build
+    public static let paywallVisible = false
 
     /// Last day of the lifetime founder window, or `nil` while it is not
     /// scheduled (#350).
