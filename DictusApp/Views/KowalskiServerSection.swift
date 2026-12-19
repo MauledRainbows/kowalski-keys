@@ -28,18 +28,20 @@ struct KowalskiServerSection: View {
 
     var body: some View {
         Section {
-            TextField(verbatim: "https://<host>.ts.net:8449", text: $serverURL)
+            TextField("https://<host>.ts.net:8449" as String, text: $serverURL)
                 .keyboardType(.URL)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-            SecureField(verbatim: "Bearer token", text: $serverToken)
+            SecureField("Bearer token" as String, text: $serverToken)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-            Button(verbatim: "Test connection") {
+            Button {
                 Task {
                     let ok = await RemoteWhisperEngine.isReachable(force: true)
                     testResult = ok ? "✅ ws01 reachable" : "❌ not reachable"
                 }
+            } label: {
+                Text(verbatim: "Test connection")
             }
             if !testResult.isEmpty {
                 Text(verbatim: testResult)
