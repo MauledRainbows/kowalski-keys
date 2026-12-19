@@ -102,6 +102,16 @@ struct VoiceNoteSettingsSections: View {
                 .foregroundColor(.secondary)
         }
         .proFeatureContent(isAvailable: isAvailable)
+
+        // KOWALSKI: the owner's ws01 reads voice notes too, when configured; the
+        // on-device engine stays the fallback. Verbatim strings, personal fork.
+        if KowalskiServerSettings.remoteWhisperEnabled && KowalskiServerSettings.isConfigured {
+            Section {
+                Text(verbatim: "Voice notes: ws01")
+                    .font(.dictusCaption)
+                    .foregroundColor(.secondary)
+            }
+        }
     }
 }
 
