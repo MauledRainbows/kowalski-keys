@@ -33,5 +33,34 @@ Commits: `c8a86598` (2.1), `41d9187a` + `576cb96f` (2.2 + review fixes),
 `416f5b0d` (2.3), `fb906c25` (2.4), `88189807` (2.5 logging), `7a2f04eb`
 (phase 2 review fixes).
 
+## Phase 3 changes (App Group + return-to-host + defaults)
+
+SideStore re-signs the IPA with a free Apple ID and renames the App Group
+with a team suffix (e.g. `group.com.kowalski.keys.HNJ877YDHV`), so the
+hardcoded group ID no longer matches what iOS actually created. The return
+to the host app also broke: most installed apps have no URL scheme in the
+upstream catalogue, and the public open path can only open a Dictus URL.
+
+| Task | Files | Why |
+| --- | --- | --- |
+| 3.1 Resolve App Group at runtime | `DictusCore/Sources/DictusCore/AppGroup.swift` (static `identifier` → static var: read `group.<own bundle ID>` from the shared container directory, fall back to the hardcoded ID; `defaults`, `containerURL`, `fileURL` all follow), `DictusApp/DictusApp.swift` + `DictusKeyboard/KeyboardViewController.swift` (`diagnosticProbe` log `component=AppGroup action=resolvedIdentifier details="identifier=… bundle=…"` in both processes), `DictusCore/Tests/DictusCoreTests/Kowalski/AppGroupResolveTests.swift` (new), `DictusKeyboard/TextPrediction/AOSPTrieEngine.swift` (constant `let` → `var`, it held the group ID at load time) | the app and the keyboard must agree on the real group ID iOS created; the log line is how a device capture shows which one was resolved |
+| 3.2 Return-to-host fallback | `DictusApp/Kowalski/HostAppLauncher.swift` (new: `LSApplicationWorkspace openApplicationWithBundleID:` via `NSClassFromString`/`perform`, no import), `DictusApp/DictusApp.swift` (`returnToHostApp`: self-guard `hostId != Bundle.main.bundleIdentifier` → outcome `self`; on catalogue miss, try the private open, wait for `recording` (ceiling: `recordingWaitCeilingMs`) then log `private-open-ok via=… recState=… waitedMs=…`), `Dictus.xcodeproj/project.pbxproj` (file reference) | a re-signed bundle ID carries the team suffix, so "open ourselves" is a real case, not a typo; apps without a known scheme (anything outside the upstream catalogue) must still be openable, and the private API is the only way to do it by bundle ID |
+| 3.3 Fork defaults | `DictusCore/Sources/DictusCore/SupportedLanguage.swift` (`active` fallback `.french` → `.english`), `DictusCore/Sources/DictusCore/AppLaunchDefaults.swift` (missing `language` writes `"en"` not `"fr"`), `DictusCore/Sources/DictusCore/WarmEngineTimeout.swift` (new `WarmEngineTimeoutOption.kowalskiDefault = .unlimited`; `WarmEngineTimeout.option()` falls back to it when nothing is stored; upstream `defaultOption` kept as the Immediately backstop), `DictusApp/Views/SettingsView.swift` (`@AppStorage` default follows `kowalskiDefault`), `DictusCore/Tests/DictusCoreTests/WarmEngineTimeoutTests.swift` + `VoiceNotes/VoiceNoteIslandTests.swift` (fresh-install and unknown-value tests now expect `.unlimited`) | the owner types English on QWERTY (the layout follows from the language: `defaultLayout`), and a suspended DictusApp must not release the engine between dictations — unlimited is the only timeout that survives the 7-day re-sign cycle without a cold model load on every session. A stored user choice still wins; only the fallback moved |
+
+Commits: `b1eeaa65` (3.1), `7b66013d` (3.2), `3ecfda4a` (3.3).
+
+Device log to read after install (PersistentLog, source `APP`/`KBD`):
+
+- `component=AppGroup action=resolvedIdentifier details="identifier=… bundle=…"`
+  — once per process at launch. `identifier=` must be the suffixed group ID
+  (e.g. `group.com.kowalski.keys.HNJ877YDHV`) on a SideStore build; if it
+  shows the bare `group.com.kowalski.keys`, the resolution fell back and the
+  shared container is not where the code thinks it is.
+- Return-to-host outcomes, `hostReturn` lines: `self` (guard tripped),
+  `private-open-ok via=recording|ceiling recState=… waitedMs=…` (private
+  path opened the host), `private-open-failed`, then `no-scheme` /
+  `no-scheme-known` (nothing opened), `returned` / `open-failed` (public
+  URL-scheme path), `table-miss` (no host ID at all).
+
 Later phases (typing tuning, and anything ws01-specific that surfaces on the
 device) are tracked separately.
