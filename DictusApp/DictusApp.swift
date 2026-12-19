@@ -682,46 +682,9 @@ struct DictusApp: App {
             PersistentLog.log(.hostReturn(hostId: hostId, outcome: "self"))
             return
         }
-        guard let target = KnownAppSchemes.returnURL(forHostId: hostId) else {
-            // KOWALSKI: sideload-only fallback — open the host by bundle ID through the
-            // private LSApplicationWorkspace, since most installed apps have no known scheme.
-            if HostAppLauncher.open(bundleID: hostId) {
-                let startedAt = Date()
-                var readyCancellable: AnyCancellable?
-
-                func openNow() {
-                    guard !hasOpened else { return }
-                    hasOpened = true
-                    readyCancellable?.cancel()
-                    readyCancellable = nil
-                    let waitedMs = Int(Date().timeIntervalSince(startedAt) * 1000)
-                    PersistentLog.log(.hostReturn(
-                        hostId: hostId,
-                        outcome: "private-open-ok via=\(trigger) recState=\(coordinator.status.rawValue) waitedMs=\(waitedMs)"
-                    ))
-                }
-
-                var hasOpened = false
-                var trigger = "recording"
-                readyCancellable = coordinator.$status
-                    .first { $0 == .recording }
-                    .receive(on: DispatchQueue.main)
-                    .sink { _ in openNow() }
-                DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(Self.recordingWaitCeilingMs)) {
-                    trigger = "ceiling"
-                    openNow()
-                }
-                return
-            }
-            PersistentLog.log(.hostReturn(hostId: hostId, outcome: "private-open-failed"))
-            // `isWorthReporting` keeps the system pseudo-hosts — the in-app browser, the
-            // share-sheet composer, Spotlight — out of the log. They are dead ends, not
-            // gaps in the catalogue, and reporting them at every triage pass costs
-            // attention forever.
-            let outcome = KnownAppSchemes.isWorthReporting(hostId) ? "no-scheme" : "no-scheme-known"
-            PersistentLog.log(.hostReturn(hostId: hostId, outcome: outcome))
-            return
-        }
+        // KOWALSKI: no known scheme is not a dead end — the private API below opens the
+        // host by bundle ID, so a nil URL just switches the open path, never a return.
+        let schemeTarget = KnownAppSchemes.returnURL(forHostId: hostId)
 
         let startedAt = Date()
         var readyCancellable: AnyCancellable?
@@ -752,8 +715,16 @@ struct DictusApp: App {
                 hostId: hostId,
                 outcome: "opening via=\(trigger) recState=\(coordinator.status.rawValue) waitedMs=\(waitedMs)"
             ))
-            UIApplication.shared.open(target, options: [:]) { opened in
-                PersistentLog.log(.hostReturn(hostId: hostId, outcome: opened ? "returned" : "open-failed"))
+            // KOWALSKI: the open happens only after the wait, on both paths — opening the
+            // host earlier would background the app while its audio session is starting.
+            if let schemeTarget {
+                UIApplication.shared.open(schemeTarget, options: [:]) { opened in
+                    PersistentLog.log(.hostReturn(hostId: hostId, outcome: opened ? "returned" : "open-failed"))
+                }
+            } else {
+                // No known scheme: sideload-only fallback through the private API.
+                let ok = HostAppLauncher.open(bundleID: hostId)
+                PersistentLog.log(.hostReturn(hostId: hostId, outcome: ok ? "private-open-ok" : "private-open-failed"))
             }
         }
 

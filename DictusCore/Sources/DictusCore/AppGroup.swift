@@ -16,17 +16,17 @@ public enum AppGroup {
         if let match = altAppGroups?.first(where: { $0.hasPrefix(base) }) {
             return match
         }
-        // 2. A re-signed bundle ID is `com.kowalski.keys.<teamID>` (app) or
+        // 2. A re-signed bundle ID carries the team ID somewhere after the base,
+        //    e.g. `com.kowalski.keys.<teamID>` (app) or
         //    `com.kowalski.keys.<teamID>.keyboard` (extension); the group gets the
-        //    same team ID suffix.
+        //    same team ID suffix. Any 10-char uppercase/number piece is a team ID —
+        //    the rest of the ID is lowercase, so it cannot collide.
         let idPrefix = "com.kowalski.keys."
         if let bundleIdentifier, bundleIdentifier.hasPrefix(idPrefix) {
             let pieces = bundleIdentifier.dropFirst(idPrefix.count).split(separator: ".").map(String.init)
-            if pieces.first != "keyboard",
-               let teamID = pieces.first,
-               teamID.count == 10,
-               teamID.allSatisfy({ $0.isUppercase || $0.isNumber })
-            {
+            if let teamID = pieces.first(where: {
+                $0.count == 10 && $0.allSatisfy { $0.isUppercase || $0.isNumber }
+            }) {
                 return base + "." + teamID
             }
         }

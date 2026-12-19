@@ -30,11 +30,13 @@ final class AppGroupResolveTests: XCTestCase {
     }
 
     func test_keyboardBundleWithKeyboardFirst() {
+        // The team ID is not always the first piece after the base: a suffixed
+        // keyboard bundle puts it last, and it still has to resolve.
         let id = AppGroup.resolveIdentifier(
             altAppGroups: nil,
             bundleIdentifier: "com.kowalski.keys.keyboard.HNJ877YDHV"
         )
-        XCTAssertEqual(id, "group.com.kowalski.keys")
+        XCTAssertEqual(id, "group.com.kowalski.keys.HNJ877YDHV")
     }
 
     func test_plainBundle_noSuffix() {

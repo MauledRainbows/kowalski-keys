@@ -623,7 +623,7 @@ class KeyboardViewController: UIInputViewController { // swiftlint:disable:this 
         // WHY here not viewDidLoad: The user can change language in the app between
         // keyboard appearances. viewWillAppear fires each time, picking up the change;
         // the engine reloads only when the language or the layout differs (#555).
-        let lang = AppGroup.defaults.string(forKey: SharedKeys.language) ?? "fr"
+        let lang = AppGroup.defaults.string(forKey: SharedKeys.language) ?? "en"
         suggestionState.setLanguage(lang)
 
         PersistentLog.log(.diagnosticProbe(
