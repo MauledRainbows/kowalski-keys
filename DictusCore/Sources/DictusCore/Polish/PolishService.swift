@@ -115,6 +115,11 @@ public final class PolishService {
         #if DEBUG
         if defaults.bool(forKey: SharedKeys.debugPolishRefusalForced) { return DebugRefusingPolishEngine() }
         #endif
+        // KOWALSKI: the owner's ws01 LLM takes priority over Apple FM when the
+        // user has configured it; everything below is the upstream path.
+        if KowalskiServerSettings.remotePolishEnabled, KowalskiServerSettings.isConfigured {
+            return RemoteWhisperPolishEngine()
+        }
         if let appleFMEngine, PolishAvailability.isAppleFMAvailable {
             return appleFMEngine
         }
