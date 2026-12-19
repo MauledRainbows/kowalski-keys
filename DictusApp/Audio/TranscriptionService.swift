@@ -216,10 +216,16 @@ class TranscriptionService {
                 }
                 let durationMs = Int(Date().timeIntervalSince(transcriptionStart) * 1000)
                 let wordCount = text.split(separator: " ").count
+                // KOWALSKI: which engine actually produced the text — ws01, or the
+                // on-device engine it fell back to — lands in the same log line.
+                let usedEngine = (result.engineName == "ws01-whisper") ? "ws01" : activeEngine.engineName
                 PersistentLog.log(.transcriptionCompleted(
                     durationMs: durationMs, wordCount: wordCount, confidence: result.confidence,
                     language: result.language, promptId: result.promptId,
                     detectedLanguage: result.detectedLanguage, retry: result.retry))
+                PersistentLog.log(.diagnosticProbe(
+                    component: "TranscriptionService", instanceID: "engine", action: "used",
+                    details: "engine=\(usedEngine)"))
                 logPerformance(modelName: modelName, audioSamples: audioSamples, transcriptionDurationMs: durationMs)
                 await logResources(engine: activeEngine.engineName, outcome: "completed", start: transcriptionStart)
                 return text
