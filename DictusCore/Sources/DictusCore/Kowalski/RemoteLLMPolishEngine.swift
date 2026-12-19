@@ -1,20 +1,24 @@
-// DictusCore/Sources/DictusCore/Kowalski/RemoteWhisperPolishEngine.swift
+// DictusCore/Sources/DictusCore/Kowalski/RemoteLLMPolishEngine.swift
 // KOWALSKI: polish engine backed by the owner's ws01 LLM.
 import Foundation
 
 /// Polish engine that sends the raw transcript to the ws01 server's
 /// `/v1/chat/completions` and inserts the model's reply.
 ///
-/// WHY an engine and not a pipeline change: `PolishCoordinator` already picks
-/// the engine from `SharedKeys.polishEngineChoice` (default `apple-fm`), so
-/// switching is one App-Group write — no new orchestration, and the whole
-/// existing failure/fallback machinery (availability gate, metrics, log)
-/// keeps working unchanged.
+/// WHY an engine and not a pipeline change: `PolishService` already picks
+/// the engine per call, so switching is one App-Group write — no new
+/// orchestration, and the whole existing failure/fallback machinery
+/// (availability gate, metrics, log) keeps working unchanged.
 ///
 /// The task's prompt and language are rendered with the same instruction
 /// builder Apple FM uses, so a remote model gets the exact job description
 /// the on-device model would have.
-public struct RemoteWhisperPolishEngine: PolishEngineProtocol {
+///
+/// WHY iOS 26: `AppleFoundationModelsPolishEngine.instructions` — the prompt
+/// source this engine reuses — is itself gated to iOS 26, and `PolishService`
+/// only constructs this engine behind the same gate.
+@available(iOS 26.0, macOS 26.0, *)
+public struct RemoteLLMPolishEngine: PolishEngineProtocol {
 
     public let identifier = "kowalski-llm"
 
@@ -41,8 +45,10 @@ public struct RemoteWhisperPolishEngine: PolishEngineProtocol {
         """
 
         let request: [String: Any] = [
-            "model": "local",
+            "model": "quick",
             "stream": false,
+            "temperature": 0.2,
+            "chat_template_kwargs": ["enable_thinking": false],
             "messages": [
                 ["role": "system", "content": systemPrompt],
                 ["role": "user", "content": instruction + "\n\n" + raw]
@@ -54,9 +60,9 @@ public struct RemoteWhisperPolishEngine: PolishEngineProtocol {
 
         do {
             let response = try await client.postJSON(
-                base: settings.serverURL,
+                base: KowalskiServerSettings.serverURL,
                 path: "/v1/chat/completions",
-                token: settings.serverToken,
+                token: KowalskiServerSettings.serverToken,
                 jsonBody: body,
                 as: ChatCompletionResponse.self
             )
@@ -87,7 +93,7 @@ private struct ChatCompletionResponse: Decodable {
     let choices: [Choice]
 }
 
-/// Errors thrown by `RemoteWhisperPolishEngine`. The coordinator classifies any
+/// Errors thrown by `RemoteLLMPolishEngine`. The coordinator classifies any
 /// unrecognized error with `PolishFailureReason.other(_:)`, which names this type
 /// in the log and the export.
 public enum RemotePolishError: Error {

@@ -191,12 +191,16 @@ class TranscriptionService {
                 // with a short /health call (cached 60 s) and any remote error —
                 // timeout, HTTP, JSON — falls through to the on-device engine below,
                 // so dictation keeps working while ws01 is off.
+                // KOWALSKI: which engine actually produced the text — ws01, or the
+                // on-device engine it fell back to.
+                var usedEngine = activeEngine.engineName
                 let result: SpeechTranscription
                 if KowalskiServerSettings.remoteWhisperEnabled,
                    KowalskiServerSettings.isConfigured,
                    await RemoteWhisperEngine.isReachable() {
                     do {
                         result = try await RemoteWhisperEngine().transcribe(audioSamples: audioSamples, language: language)
+                        usedEngine = "ws01"
                     } catch {
                         PersistentLog.log(.diagnosticProbe(
                             component: "RemoteWhisperEngine", instanceID: "transcribe",
@@ -218,7 +222,6 @@ class TranscriptionService {
                 let wordCount = text.split(separator: " ").count
                 // KOWALSKI: which engine actually produced the text — ws01, or the
                 // on-device engine it fell back to — lands in the same log line.
-                let usedEngine = (result.engineName == "ws01-whisper") ? "ws01" : activeEngine.engineName
                 PersistentLog.log(.transcriptionCompleted(
                     durationMs: durationMs, wordCount: wordCount, confidence: result.confidence,
                     language: result.language, promptId: result.promptId,

@@ -39,9 +39,9 @@ final class RemoteWhisperEngine: SpeechModelProtocol {
     /// Whether ws01 answers `/health` right now, cached for 60 s so a dictation
     /// burst pays the probe once. A probe failure reads as unreachable: the
     /// caller falls back to the on-device engine.
-    static func isReachable() async -> Bool {
+    static func isReachable(force: Bool = false) async -> Bool {
         let now = Date()
-        if let cache = healthCache, now.timeIntervalSince(cache.at) < 60 {
+        if !force, let cache = healthCache, now.timeIntervalSince(cache.at) < 60 {
             return cache.reachable
         }
         guard KowalskiServerSettings.isConfigured,
@@ -55,7 +55,8 @@ final class RemoteWhisperEngine: SpeechModelProtocol {
         request.setValue("Bearer \(KowalskiServerSettings.serverToken)", forHTTPHeaderField: "Authorization")
         do {
             let (_, response) = try await URLSession.shared.data(for: request)
-            let reachable = (response as? HTTPURLResponse)?.statusCode.map { (200..<300).contains($0) } ?? false
+            let code = (response as? HTTPURLResponse)?.statusCode ?? -1
+            let reachable = (200..<300).contains(code)
             healthCache = (reachable, now)
             return reachable
         } catch {

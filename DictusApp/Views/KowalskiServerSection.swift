@@ -6,17 +6,17 @@ import DictusCore
 /// The ws01 server section: base URL, bearer token, and the two engine toggles.
 ///
 /// WHY its own file: one responsibility — the remote server's configuration.
-/// `SettingsView` composes it into the Developer section, which keeps the main
-/// view within its length budget and the section testable on its own.
+/// `SettingsView` composes it into Settings, which keeps the main view within
+/// its length budget and the section testable on its own.
 ///
 /// Strings are verbatim, not catalogue entries: this is a personal-fork section,
 /// and nobody but the owner reads it (same convention as `ProTrialDebugSection`).
-struct CowalskiServerSection: View {
+struct KowalskiServerSection: View {
     @AppStorage(KowalskiServerSettings.serverURLKey, store: UserDefaults(suiteName: AppGroup.identifier))
-    private var serverURL: String
+    private var serverURL: String = ""
 
     @AppStorage(KowalskiServerSettings.serverTokenKey, store: UserDefaults(suiteName: AppGroup.identifier))
-    private var serverToken: String
+    private var serverToken: String = ""
 
     @AppStorage(KowalskiServerSettings.remoteWhisperEnabledKey, store: UserDefaults(suiteName: AppGroup.identifier))
     private var remoteWhisperEnabled = true
@@ -24,15 +24,28 @@ struct CowalskiServerSection: View {
     @AppStorage(KowalskiServerSettings.remotePolishEnabledKey, store: UserDefaults(suiteName: AppGroup.identifier))
     private var remotePolishEnabled = true
 
+    @State private var testResult = ""
+
     var body: some View {
         Section {
-            TextField(verbatim: "https://ws01.example.com", text: $serverURL)
+            TextField(verbatim: "https://<host>.ts.net:8449", text: $serverURL)
                 .keyboardType(.URL)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
             SecureField(verbatim: "Bearer token", text: $serverToken)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+            Button(verbatim: "Test connection") {
+                Task {
+                    let ok = await RemoteWhisperEngine.isReachable(force: true)
+                    testResult = ok ? "✅ ws01 reachable" : "❌ not reachable"
+                }
+            }
+            if !testResult.isEmpty {
+                Text(verbatim: testResult)
+                    .font(.dictusCaption)
+                    .foregroundColor(.secondary)
+            }
             Toggle(isOn: $remoteWhisperEnabled) {
                 Text(verbatim: "Use ws01 for transcription")
             }
@@ -49,9 +62,9 @@ struct CowalskiServerSection: View {
     private var statusFooter: String {
         let parsed = URL(string: normalizedURL)
         guard let parsed, parsed.scheme == "https", !serverToken.isEmpty else {
-            return "Not configured: enter an https base URL and a bearer token. Until then, the on-device engines are used. Debug builds only."
+            return "Not configured: enter an https base URL and a bearer token. Until then, the on-device engines are used."
         }
-        var lines = [String]
+        var lines: [String] = []
         lines.append("Configured: \(normalizedURL)")
         lines.append(remoteWhisperEnabled ? "Transcription: ws01" : "Transcription: on-device")
         lines.append(remotePolishEnabled ? "Polish: ws01" : "Polish: on-device")

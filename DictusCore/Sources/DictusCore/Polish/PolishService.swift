@@ -116,9 +116,15 @@ public final class PolishService {
         if defaults.bool(forKey: SharedKeys.debugPolishRefusalForced) { return DebugRefusingPolishEngine() }
         #endif
         // KOWALSKI: the owner's ws01 LLM takes priority over Apple FM when the
-        // user has configured it; everything below is the upstream path.
+        // user has configured it; everything below is the upstream path. The
+        // wrapper falls back to Apple FM on any remote error, so a dictation
+        // still gets polished while ws01 is off. iOS 26 gate: the remote engine
+        // reuses Apple FM's instruction builder, which is itself gated.
         if KowalskiServerSettings.remotePolishEnabled, KowalskiServerSettings.isConfigured {
-            return RemoteWhisperPolishEngine()
+            if #available(iOS 26.0, macOS 26.0, *) {
+                let apple = (appleFMEngine != nil && PolishAvailability.isAppleFMAvailable) ? appleFMEngine : nil
+                return FallbackPolishEngine(primary: RemoteLLMPolishEngine(), fallback: apple)
+            }
         }
         if let appleFMEngine, PolishAvailability.isAppleFMAvailable {
             return appleFMEngine
