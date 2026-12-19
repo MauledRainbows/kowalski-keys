@@ -3,27 +3,30 @@
 import DictusCore
 import Foundation
 
-/// The ws01 Whisper server as one of the app's engines (#2.2).
+/// The ws01 Whisper server as a dictation source (#2.2).
 ///
 /// WHY AN ADAPTER: `TranscriptionService` dispatches to a `SpeechModelProtocol`,
 /// and every engine after `transcribe` (vocabulary, polish, Smart Modes, History)
 /// is the app's usual pipeline. This class reshapes the app's 16 kHz Float32
-/// recording into a 16 kHz mono Int16 WAV, POSTs it to `/v1/transcribe`, and
-/// hands back the text. Nothing is loaded or warmed in this process: the model
-/// runs on ws01, so `prepare` and `runWarmInference` are no-ops, exactly like
-/// `AppleSpeechEngine`.
+/// recording into a 16 kHz mono Int16 WAV, POSTs it to ws01's
+/// `/v1/audio/transcriptions` as multipart/form-data, and hands back the text.
+/// Nothing is loaded or warmed in this process: the model runs on ws01, so
+/// `prepare` and `runWarmInference` are no-ops, exactly like `AppleSpeechEngine`.
 ///
-/// WHY a WAV body rather than raw PCM: the server's exact content type is a
-/// detail of ws01; a self-describing RIFF/WAV container is unambiguous on both
-/// sides and costs 44 bytes.
+/// WHY a WAV body rather than raw PCM: a self-describing RIFF/WAV container is
+/// unambiguous to the server's audio decoder and costs 44 bytes.
 final class RemoteWhisperEngine: SpeechModelProtocol {
     let engineName = "ws01-whisper"
 
-    private let client: KowalskiHTTPClient
+    /// The remote request's budget. ws01 dual-boots Windows and is often off;
+    /// a hung request must not hold the dictation path.
+    static let requestTimeout: TimeInterval = 12
 
-    init(client: KowalskiHTTPClient = KowalskiHTTPClient()) {
-        self.client = client
-    }
+    /// The reachability probe's budget, and how long its answer is trusted.
+    static let healthTimeout: TimeInterval = 1.5
+    private static var healthCache: (reachable: Bool, at: Date)?
+
+    init() {}
 
     var isReady: Bool { KowalskiServerSettings.isConfigured }
 
@@ -33,25 +36,67 @@ final class RemoteWhisperEngine: SpeechModelProtocol {
     /// No Neural Engine specialization of Dictus's to pay (#426): ws01 owns it.
     func runWarmInference() async throws {}
 
+    /// Whether ws01 answers `/health` right now, cached for 60 s so a dictation
+    /// burst pays the probe once. A probe failure reads as unreachable: the
+    /// caller falls back to the on-device engine.
+    static func isReachable() async -> Bool {
+        let now = Date()
+        if let cache = healthCache, now.timeIntervalSince(cache.at) < 60 {
+            return cache.reachable
+        }
+        guard KowalskiServerSettings.isConfigured,
+              let url = KowalskiHTTPClient.url(base: KowalskiServerSettings.serverURL, path: "/health") else {
+            healthCache = (false, now)
+            return false
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.timeoutInterval = healthTimeout
+        request.setValue("Bearer \(KowalskiServerSettings.serverToken)", forHTTPHeaderField: "Authorization")
+        do {
+            let (_, response) = try await URLSession.shared.data(for: request)
+            let reachable = (response as? HTTPURLResponse)?.statusCode.map { (200..<300).contains($0) } ?? false
+            healthCache = (reachable, now)
+            return reachable
+        } catch {
+            healthCache = (false, now)
+            return false
+        }
+    }
+
     func transcribe(audioSamples: [Float], language: String?) async throws -> SpeechTranscription {
         guard !audioSamples.isEmpty else { throw TranscriptionError.emptyAudio }
-
-        let settings = KowalskiServerSettings
-        guard settings.isConfigured else {
+        guard KowalskiServerSettings.isConfigured else {
             throw TranscriptionError.transcriptionFailed("ws01 server not configured")
         }
-
-        guard let url = KowalskiHTTPClient.url(base: settings.serverURL, path: "/v1/transcribe") else {
+        guard let url = KowalskiHTTPClient.url(base: KowalskiServerSettings.serverURL, path: "/v1/audio/transcriptions") else {
             throw TranscriptionError.transcriptionFailed("ws01 server URL invalid")
         }
-        let body = Self.wavData(samples: audioSamples)
+
+        let wav = Self.wavData(samples: audioSamples)
+        let boundary = "Boundary-\(UUID().uuidString)"
+        var body = Data()
+        func append(_ string: String) { body.append(Data(string.utf8)) }
+        append("--\(boundary)\r\n")
+        append("Content-Disposition: form-data; name=\"file\"; filename=\"audio.wav\"\r\n")
+        append("Content-Type: audio/wav\r\n\r\n")
+        body.append(wav)
+        append("\r\n--\(boundary)\r\n")
+        append("Content-Disposition: form-data; name=\"response_format\"\r\n\r\n")
+        append("json\r\n")
+        if let language {
+            append("--\(boundary)\r\n")
+            append("Content-Disposition: form-data; name=\"language\"\r\n\r\n")
+            append(language)
+            append("\r\n")
+        }
+        append("--\(boundary)--\r\n")
+
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.setValue("audio/wav", forHTTPHeaderField: "Content-Type")
-        request.setValue("Bearer \(settings.serverToken)", forHTTPHeaderField: "Authorization")
-        if let language {
-            request.setValue(language, forHTTPHeaderField: "X-Dictus-Language")
-        }
+        request.timeoutInterval = Self.requestTimeout
+        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        request.setValue("Bearer \(KowalskiServerSettings.serverToken)", forHTTPHeaderField: "Authorization")
         request.httpBody = body
 
         do {
@@ -61,13 +106,16 @@ final class RemoteWhisperEngine: SpeechModelProtocol {
                 throw TranscriptionError.transcriptionFailed("ws01 http\(status)")
             }
             struct Transcription: Decodable { let text: String }
-            guard let decoded = try? JSONDecoder().decode(Transcription.self, from: data),
-                  !decoded.text.isEmpty else {
+            guard let decoded = try? JSONDecoder().decode(Transcription.self, from: data) else {
+                throw TranscriptionError.transcriptionFailed("ws01 bad JSON")
+            }
+            let text = decoded.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty else {
                 throw TranscriptionError.noSpeechDetected(context: "empty ws01 transcription")
             }
-            return SpeechTranscription(text: decoded.text, confidence: nil, language: language)
-        } catch TranscriptionError {
-            throw $0
+            return SpeechTranscription(text: text, confidence: nil, language: language)
+        } catch let error as TranscriptionError {
+            throw error
         } catch {
             throw TranscriptionError.transcriptionFailed(LoggedError.domainAndCode(error))
         }
@@ -102,7 +150,8 @@ final class RemoteWhisperEngine: SpeechModelProtocol {
         appendU32(UInt32(dataSize))
         for sample in samples {
             let clamped = max(-1, min(1, sample))
-            appendU16(UInt16(clamped < 0 ? clamped * 32_768 : clamped * 32_767))
+            let v = Int16(clamped < 0 ? clamped * 32_768 : clamped * 32_767)
+            appendU16(UInt16(bitPattern: v))
         }
         return data
     }

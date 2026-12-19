@@ -1588,15 +1588,6 @@ extension DictationCoordinator {
     ///
     /// Falls back to the active model from App Group, then to "openai_whisper-small".
     func ensureEngineReady(preferredModel: String? = nil) async throws {
-        // KOWALSKI: the owner's ws01 Whisper server first, when configured and
-        // enabled; the remote model runs on ws01, so nothing loads in this process.
-        if preferredModel == nil,
-           KowalskiServerSettings.remoteWhisperEnabled,
-           KowalskiServerSettings.isConfigured {
-            installRemoteWhisperEngine()
-            return
-        }
-
         // Apple's on-device recognizer first, when the user picked it on the Models screen
         // and it is ready for the chosen language right now; otherwise the downloaded model,
         // as before the choice existed (`EffectiveSpeechEngine`). A preferred model is an
@@ -1635,19 +1626,6 @@ extension DictationCoordinator {
 /// file-private members of the coordinator and touch the same stored properties.
 @MainActor
 private extension DictationCoordinator {
-    /// KOWALSKI: make ws01's Whisper the engine `TranscriptionService` calls.
-    /// Same shape as `installAppleEngine`: nothing loads in this process.
-    func installRemoteWhisperEngine() {
-        guard currentModelName != "kowalski-ws01-whisper" else { return }
-        let engine = RemoteWhisperEngine()
-        whisperKit = nil
-        currentModelName = "kowalski-ws01-whisper"
-        transcriptionService.prepare(engine: engine)
-        PersistentLog.log(.diagnosticProbe(
-            component: "RemoteWhisperEngine", instanceID: "install", action: "engineInstalled",
-            details: "engine=ws01-whisper"))
-    }
-
     /// Make Apple's recognizer the engine `TranscriptionService` calls.
     ///
     /// No lock, no Neural Engine gate, no warm inference: nothing is compiled or loaded in

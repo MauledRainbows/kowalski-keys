@@ -187,7 +187,26 @@ class TranscriptionService {
         // Route to active engine if set (multi-engine path)
         if let activeEngine {
             do {
-                let result = try await activeEngine.transcribe(audioSamples: audioSamples, language: language)
+                // KOWALSKI: ws01 first, on-device fallback. The remote path is probed
+                // with a short /health call (cached 60 s) and any remote error —
+                // timeout, HTTP, JSON — falls through to the on-device engine below,
+                // so dictation keeps working while ws01 is off.
+                let result: SpeechTranscription
+                if KowalskiServerSettings.remoteWhisperEnabled,
+                   KowalskiServerSettings.isConfigured,
+                   await RemoteWhisperEngine.isReachable() {
+                    do {
+                        result = try await RemoteWhisperEngine().transcribe(audioSamples: audioSamples, language: language)
+                    } catch {
+                        PersistentLog.log(.diagnosticProbe(
+                            component: "RemoteWhisperEngine", instanceID: "transcribe",
+                            action: "fallbackToOnDevice",
+                            details: DictationFailureMessage.diagnostic(for: error)))
+                        result = try await activeEngine.transcribe(audioSamples: audioSamples, language: language)
+                    }
+                } else {
+                    result = try await activeEngine.transcribe(audioSamples: audioSamples, language: language)
+                }
                 // Every engine's text passes here, so this is the one place the markers are
                 // dropped (#766). A result of markers alone is the engine's own empty result.
                 let text = NonSpeechMarkers.spokenText(in: result.text)
