@@ -5,7 +5,41 @@ import Security
 #endif
 
 public enum AppGroup {
-    public static let identifier = "group.com.kowalski.keys"
+    /// KOWALSKI: resolved at runtime because SideStore (free Apple ID) rewrites the
+    /// entitlements and appends the team ID, e.g. `group.com.kowalski.keys.HNJ877YDHV`.
+    public static let identifier: String = resolveIdentifier()
+
+    /// KOWALSKI: pure resolver so tests can pin every branch.
+    public static func resolveIdentifier(altAppGroups: [String]?, bundleIdentifier: String?) -> String {
+        let base = "group.com.kowalski.keys"
+        // 1. SideStore/AltStore write the real group IDs here when they re-sign.
+        if let match = altAppGroups?.first(where: { $0.hasPrefix(base) }) {
+            return match
+        }
+        // 2. A re-signed bundle ID is `com.kowalski.keys.<teamID>` (app) or
+        //    `com.kowalski.keys.<teamID>.keyboard` (extension); the group gets the
+        //    same team ID suffix.
+        let idPrefix = "com.kowalski.keys."
+        if let bundleIdentifier, bundleIdentifier.hasPrefix(idPrefix) {
+            let pieces = bundleIdentifier.dropFirst(idPrefix.count).split(separator: ".").map(String.init)
+            if pieces.first != "keyboard",
+               let teamID = pieces.first,
+               teamID.count == 10,
+               teamID.allSatisfy({ $0.isUppercase || $0.isNumber })
+            {
+                return base + "." + teamID
+            }
+        }
+        // 3. Plain build (Xcode signing, simulator, tests).
+        return base
+    }
+
+    private static func resolveIdentifier() -> String {
+        resolveIdentifier(
+            altAppGroups: Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String],
+            bundleIdentifier: Bundle.main.bundleIdentifier
+        )
+    }
 
     /// Shared UserDefaults for cross-process data.
     /// Force-unwrap justified: if this fails, the App Group entitlement

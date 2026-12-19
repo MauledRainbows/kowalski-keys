@@ -193,6 +193,12 @@ struct DictusApp: App {
         ModelHub.offlineMode = true
 
         PersistentLog.source = "APP"
+        // KOWALSKI: SideStore renames the App Group; the resolved ID must be visible in a device log.
+        PersistentLog.log(.diagnosticProbe(
+            component: "AppGroup", instanceID: "app",
+            action: "resolvedIdentifier",
+            details: "identifier=\(AppGroup.identifier) bundle=\(Bundle.main.bundleIdentifier ?? "nil")"
+        ))
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
         // Whether this launch happened before the first unlock after a boot (#868). Its
         // diagnostic writes a test key, so it waits for protected data like every other

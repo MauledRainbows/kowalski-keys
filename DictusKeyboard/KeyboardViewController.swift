@@ -144,6 +144,12 @@ class KeyboardViewController: UIInputViewController { // swiftlint:disable:this 
     override func viewDidLoad() {
         super.viewDidLoad()
         PersistentLog.source = "KBD"
+        // KOWALSKI: SideStore renames the App Group; the resolved ID must be visible in a device log.
+        PersistentLog.log(.diagnosticProbe(
+            component: "AppGroup", instanceID: "keyboard",
+            action: "resolvedIdentifier",
+            details: "identifier=\(AppGroup.identifier) bundle=\(Bundle.main.bundleIdentifier ?? "nil")"
+        ))
         // #23. The swizzle is installed before `main` by a load-time constructor. This is
         // a retry for the case where the private class was not yet loaded then, and it
         // runs here rather than at `viewWillAppear` because the surviving explanation for
