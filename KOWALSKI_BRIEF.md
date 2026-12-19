@@ -130,3 +130,74 @@ it treat a configured remote engine as available.
 List every Phase 2 file and change.
 
 Stop after Task 2.5 and report.
+
+Phase 2 is DONE (reviewed, built, installed on the phone).
+
+## Phase 3: make the keyboard flow work like Diction (URGENT, do in order)
+
+Owner's report on the installed build: tapping the keyboard mic opens the app, the dictation happens
+IN the app, and the user must copy/paste and swipe back by hand. Diction (the app we replace) just
+flashes its app and returns to the app the user was typing in. Root causes found by the overseer:
+
+1. **SideStore renames the App Group.** When SideStore signs with a free Apple ID, it appends the team
+   ID: the group becomes e.g. `group.com.kowalski.keys.HNJ877YDHV`, and the bundle IDs become
+   `com.kowalski.keys.HNJ877YDHV` and `com.kowalski.keys.HNJ877YDHV.keyboard` (or similar). SideStore/AltStore
+   also writes the real group IDs into each bundle's Info.plist under the key `ALTAppGroups` (an array of strings).
+   Our code hardcodes `group.com.kowalski.keys`, so app and keyboard each get a private, unshared store,
+   and the keyboard↔app hand-off silently breaks.
+2. Upstream only returns to the host app for apps listed in `KnownAppSchemes` (URL schemes). Every other app
+   leaves the user stranded in Kowalski Keys.
+
+### Task 3.1: resolve the real App Group at runtime (critical)
+In `DictusCore/Sources/DictusCore/AppGroup.swift`, change `public static let identifier = "group.com.kowalski.keys"`
+to a `public static let identifier: String = resolveIdentifier()` that returns, in order:
+  a. `Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String]`: the first element that has the
+     prefix `group.com.kowalski.keys`, if any;
+  b. otherwise, if `Bundle.main.bundleIdentifier` starts with `com.kowalski.keys.`, take the part after that
+     prefix, split it on ".", and if the FIRST piece is a 10-character uppercase alphanumeric team ID (not
+     "keyboard"), return `"group.com.kowalski.keys." + teamID`;
+  c. otherwise `"group.com.kowalski.keys"`.
+  Make the logic a pure `static func resolveIdentifier(altAppGroups: [String]?, bundleIdentifier: String?) -> String`
+  plus a zero-argument wrapper, and add unit tests in `DictusCore/Tests/DictusCoreTests/Kowalski/AppGroupResolveTests.swift`
+  covering: the ALTAppGroups case; the app bundle `com.kowalski.keys.HNJ877YDHV`; the keyboard bundle
+  `com.kowalski.keys.HNJ877YDHV.keyboard`; the keyboard bundle `com.kowalski.keys.keyboard.HNJ877YDHV`; and no suffix.
+  Then grep the repo for any OTHER hardcoded `group.com.kowalski.keys` in Swift (not entitlements) and route it through
+  `AppGroup.identifier`. Keep `#if os(macOS)` parts compiling.
+  Also log the resolved identifier once at launch in both app and keyboard with the existing `PersistentLog` diagnostic
+  style, so a device log shows it.
+
+### Task 3.2: return to ANY host app (sideload-only private API)
+In `DictusApp/DictusApp.swift`, `returnToHostApp(hostId:coordinator:)` gives up when `KnownAppSchemes.returnURL`
+has no entry. Add a fallback, used only when there is no known scheme: open the host by bundle ID through the private
+`LSApplicationWorkspace` (fine: this build is sideloaded, never App Store). Put it in a new file
+`DictusApp/Kowalski/HostAppLauncher.swift` (add it to the DictusApp target in the pbxproj like the earlier Kowalski files):
+```swift
+enum HostAppLauncher {
+    /// KOWALSKI: private API, sideload only. Returns true if iOS accepted the request.
+    static func open(bundleID: String) -> Bool {
+        guard let cls = NSClassFromString("LSApplicationWorkspace") as? NSObject.Type,
+              let ws = cls.perform(NSSelectorFromString("defaultWorkspace"))?.takeUnretainedValue() as? NSObject
+        else { return false }
+        let sel = NSSelectorFromString("openApplicationWithBundleID:")
+        guard ws.responds(to: sel) else { return false }
+        let result = ws.perform(sel, with: bundleID)
+        return result != nil
+    }
+}
+```
+Keep the existing timing (it waits for `.recording` before opening). Log the outcome (`private-open-ok` / `private-open-failed`).
+Read how `hostId` is produced first (`KeyboardDictationURL.hostId(from:)`, `DictusKeyboard/HostAppResolver.swift`) and
+confirm it is a bundle ID. Never open anything when hostId is nil or is our own bundle.
+
+### Task 3.3: defaults for this owner
+- English instead of French: `DictusKeyboard/KeyboardViewController.swift:620` uses `?? "fr"`; find every place the
+  default language is French (`SupportedLanguage.swift` around line 86, onboarding, `SharedKeys` registration) and make
+  English the default for a fresh install. English's default layout must be QWERTY (check `defaultLayout`).
+- `DictusCore/Sources/DictusCore/WarmEngineTimeout.swift`: `defaultOption` → `.unlimited`, so after the first app
+  flash the mic stays ready and later taps never leave the host app.
+- Check `DictusCore/Tests` for tests that assert the old defaults and update them.
+
+### Task 3.4: KOWALSKI.md
+Add a Phase 3 section.
+
+Stop after Task 3.4 and report.
