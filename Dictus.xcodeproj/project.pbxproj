@@ -180,6 +180,7 @@
 		KW220001 /* RemoteWhisperEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = KW220000 /* RemoteWhisperEngine.swift */; };
 		AE0E0004 /* AppleEngineCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE0E0003 /* AppleEngineCardView.swift */; };
 		KW230001 /* KowalskiServerSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = KW230000 /* KowalskiServerSection.swift */; };
+		KW240001 /* HostAppLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = KW240000 /* HostAppLauncher.swift */; };
 		AA0000F1 /* ParakeetEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000F1 /* ParakeetEngine.swift */; };
 		AA0000F2 /* SoundFeedbackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000F2 /* SoundFeedbackService.swift */; };
 		B565F0B1 /* FeedbackComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B565F0B2 /* FeedbackComposer.swift */; };
@@ -479,6 +480,7 @@
 		KW220000 /* RemoteWhisperEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteWhisperEngine.swift; sourceTree = "<group>"; };
 		AE0E0003 /* AppleEngineCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleEngineCardView.swift; sourceTree = "<group>"; };
 		KW230000 /* KowalskiServerSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KowalskiServerSection.swift; sourceTree = "<group>"; };
+		KW240000 /* HostAppLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostAppLauncher.swift; sourceTree = "<group>"; };
 		AA1000F1 /* ParakeetEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParakeetEngine.swift; sourceTree = "<group>"; };
 		AA1000F2 /* SoundFeedbackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundFeedbackService.swift; sourceTree = "<group>"; };
 		B565F0B2 /* FeedbackComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackComposer.swift; sourceTree = "<group>"; };
@@ -698,6 +700,7 @@
 				AA400007 /* Audio */,
 				AA40000B /* Onboarding */,
 				AA40P200 /* Polish */,
+				KW240010 /* Kowalski */,
 				VN6204000001 /* VoiceNotes */,
 				AA400008 /* Views */,
 				AA400009 /* Models */,
@@ -829,6 +832,14 @@
 				AA100200 /* ObjCExceptionCatcher.m */,
 			);
 			path = Audio;
+			sourceTree = "<group>";
+		};
+		KW240010 /* Kowalski */ = {
+			isa = PBXGroup;
+			children = (
+				KW240000 /* HostAppLauncher.swift */,
+			);
+			path = Kowalski;
 			sourceTree = "<group>";
 		};
 		AA40P200 /* Polish */ = {
@@ -1610,6 +1621,7 @@
 						KW220001 /* RemoteWhisperEngine.swift in Sources */,
 				AE0E0004 /* AppleEngineCardView.swift in Sources */,
 				KW230001 /* KowalskiServerSection.swift in Sources */,
+				KW240001 /* HostAppLauncher.swift in Sources */,
 				AA0000F1 /* ParakeetEngine.swift in Sources */,
 				AA0000E2 /* GaugeBarView.swift in Sources */,
 				AA0000E3 /* ModelCardView.swift in Sources */,
