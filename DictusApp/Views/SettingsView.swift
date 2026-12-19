@@ -410,6 +410,10 @@ struct SettingsView: View {
             } footer: {
                 Text(verbatim: "Smart Modes read as unsupported (deviceNotEligible), as on an iPhone 15. The paywall, the Pro hub and the keyboard follow at once; relaunch the app for Home and the trial. To replay the trial, use \"Forget the trial\" above, then relaunch. Debug builds only.")
             }
+
+            // KOWALSKI: the owner's ws01 server (Whisper + LLM). Debug builds only:
+            // a personal-fork section, not part of the upstream product surface.
+            CowalskiServerSection()
             #endif
 
             // Section 4: A propos
