@@ -46,6 +46,8 @@ final class WarmEngineTimeoutTests: XCTestCase {
     func testImmediatelyArmsOnlyTheDefaultWindowAsABackstop() {
         // The release itself comes from the dictation's end: arming 0 when the samples
         // are collected would release the engine before the transcription has run.
+        // KOWALSKI: `idleTimerInterval` still derives from upstream `defaultOption` (10 min);
+        // only the *fallback* of `WarmEngineTimeout.option()` moved to `kowalskiDefault`.
         XCTAssertEqual(WarmEngineTimeoutOption.immediately.idleTimerInterval, 600)
     }
 
@@ -57,14 +59,16 @@ final class WarmEngineTimeoutTests: XCTestCase {
 
     // MARK: - Storage
 
-    func testAFreshInstallGetsTenMinutes() {
-        XCTAssertEqual(WarmEngineTimeout.option(in: defaults), .tenMinutes)
-        XCTAssertEqual(WarmEngineTimeout.option(in: defaults).interval, 600)
+    func testAFreshInstallGetsTheForkDefault() {
+        // KOWALSKI: the fork default is unlimited, not upstream's ten minutes.
+        XCTAssertEqual(WarmEngineTimeoutOption.kowalskiDefault, .unlimited)
+        XCTAssertEqual(WarmEngineTimeout.option(in: defaults), .unlimited)
+        XCTAssertNil(WarmEngineTimeout.option(in: defaults).interval)
     }
 
-    func testAnUnknownStoredValueFallsBackToTenMinutes() {
+    func testAnUnknownStoredValueFallsBackToTheForkDefault() {
         defaults.set("fortyTwoMinutes", forKey: SharedKeys.warmEngineTimeout)
-        XCTAssertEqual(WarmEngineTimeout.option(in: defaults), .tenMinutes)
+        XCTAssertEqual(WarmEngineTimeout.option(in: defaults), .unlimited)
     }
 
     func testEveryPresetRoundTripsThroughTheSharedKey() {

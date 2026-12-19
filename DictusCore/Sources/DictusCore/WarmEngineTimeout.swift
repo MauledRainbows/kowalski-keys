@@ -22,6 +22,11 @@ public enum WarmEngineTimeoutOption: String, CaseIterable, Sendable {
     /// 10 minutes, the value #106 Phase B shipped, so an upgrade changes nothing (decision 5).
     public static let defaultOption: WarmEngineTimeoutOption = .tenMinutes
 
+    /// KOWALSKI: the fork's effective default — the engine never releases itself while
+    /// sideloaded, because a suspended DictusApp means the next dictation pays a cold
+    /// model load. Only the *fallback* changes; a stored user choice still wins.
+    public static var kowalskiDefault: WarmEngineTimeoutOption { .unlimited }
+
     /// How long the engine may sit warm and idle. `nil` is Unlimited: no window at all.
     ///
     /// WHY `0` for Immediately rather than a case the caller must special-case: it is
@@ -66,10 +71,12 @@ public enum WarmEngineTimeoutOption: String, CaseIterable, Sendable {
 /// extension reads the same suite, and one stored value is what keeps the two from
 /// ever disagreeing about it.
 public enum WarmEngineTimeout {
-    /// The stored option. Missing or unknown values fall back to `defaultOption`.
+    /// The stored option. Missing or unknown values fall back to the fork default.
+    /// KOWALSKI: that fallback is `kowalskiDefault` (unlimited) — the engine must not
+    /// release itself while the app is suspended between dictations.
     public static func option(in defaults: UserDefaults = AppGroup.defaults) -> WarmEngineTimeoutOption {
         defaults.string(forKey: SharedKeys.warmEngineTimeout)
             .flatMap(WarmEngineTimeoutOption.init(rawValue:))
-            ?? .defaultOption
+            ?? .kowalskiDefault
     }
 }

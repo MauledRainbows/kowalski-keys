@@ -44,7 +44,8 @@ struct SettingsView: View {
     /// value as that string, and reads an unknown one back as the default, which is the
     /// same fallback `WarmEngineTimeout.option()` applies on the engine's side.
     @AppStorage(SharedKeys.warmEngineTimeout, store: UserDefaults(suiteName: AppGroup.identifier))
-    private var warmEngineTimeout: WarmEngineTimeoutOption = .defaultOption
+    // KOWALSKI: fork default is unlimited (the engine must not release while suspended).
+    private var warmEngineTimeout: WarmEngineTimeoutOption = .kowalskiDefault
 
     /// Post-STT polish toggle (issue #141). Off by default — opt-in measurement at round 1.
     @AppStorage(SharedKeys.polishEnabled, store: UserDefaults(suiteName: AppGroup.identifier))

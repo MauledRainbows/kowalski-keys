@@ -130,6 +130,8 @@ final class VoiceNoteIslandTests: XCTestCase {
 
     func testTheEngineTimeoutDefaultIsIndependentOfTheReadyLifetime() {
         // #620 decision 4: the two windows must never depend on each other.
+        // KOWALSKI: `defaultOption` (10 min) is kept as the Immediately backstop; the fork's
+        // effective default is `kowalskiDefault` (unlimited), asserted in WarmEngineTimeoutTests.
         XCTAssertEqual(WarmEngineTimeoutOption.defaultOption.interval, 600)
         XCTAssertEqual(VoiceNoteIsland.readyLifetime, 300)
     }

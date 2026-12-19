@@ -81,11 +81,12 @@ public enum SupportedLanguage: String, CaseIterable, Codable, Sendable {
         return SupportedLanguage(rawValue: base) ?? .english
     }
 
-    /// Reads the active language from App Group, defaulting to French.
+    /// Reads the active language from App Group, defaulting to English.
+    /// KOWALSKI: was French — the fork's owner types English.
     public static var active: SupportedLanguage {
         guard let raw = AppGroup.defaults.string(forKey: SharedKeys.language),
               let lang = SupportedLanguage(rawValue: raw) else {
-            return .french
+            return .english
         }
         return lang
     }
