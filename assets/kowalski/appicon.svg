@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#1f1f22"/><stop offset="1" stop-color="#050506"/>
+    </radialGradient>
+    <linearGradient id="org" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa040"/><stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- Adélie head: black hood, white face, signature white eye rings -->
+  <path d="M512 150 C 300 150 210 320 220 500 C 228 640 300 760 512 790 C 724 760 796 640 804 500 C 814 320 724 150 512 150 Z" fill="#0b0b0c" stroke="#2a2a2e" stroke-width="6"/>
+  <path d="M512 560 C 400 560 318 620 312 690 C 318 760 410 786 512 788 C 614 786 706 760 712 690 C 706 620 624 560 512 560 Z" fill="#f4f4f2"/>
+  <circle cx="420" cy="420" r="44" fill="#0b0b0c" stroke="#f4f4f2" stroke-width="22"/>
+  <circle cx="604" cy="420" r="44" fill="#0b0b0c" stroke="#f4f4f2" stroke-width="22"/>
+  <circle cx="434" cy="406" r="11" fill="#f4f4f2"/><circle cx="618" cy="406" r="11" fill="#f4f4f2"/>
+  <path d="M462 500 Q 512 478 562 500 L 512 584 Z" fill="url(#org)"/>
+  <!-- voice waveform in Adélie orange -->
+  <g fill="url(#org)">
+    <rect x="337" y="850" width="34" height="64" rx="17"/>
+    <rect x="407" y="822" width="34" height="120" rx="17"/>
+    <rect x="477" y="836" width="34" height="92" rx="17"/>
+    <rect x="547" y="808" width="34" height="148" rx="17"/>
+    <rect x="617" y="836" width="34" height="92" rx="17"/>
+    <rect x="687" y="856" width="34" height="52" rx="17"/>
+  </g>
+</svg>
